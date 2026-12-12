@@ -1,5 +1,6 @@
 import time
 from dataclasses import dataclass
+from datetime import datetime, timezone
 
 from scanarena.dataset import Sample
 from scanarena.metrics import Metrics
@@ -20,11 +21,30 @@ class SampleResult:
 @dataclass
 class RunResult:
     scanner: str
+    dataset: str
     results: list[SampleResult]
     metrics: Metrics
 
+    def to_dict(self) -> dict:
+        return {
+            "scanner": self.scanner,
+            "dataset": self.dataset,
+            "created": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            "metrics": self.metrics.summary(),
+            "samples": [
+                {
+                    "id": r.sample.id,
+                    "label": r.sample.label,
+                    "predicted": "malicious" if r.verdict.malicious else "benign",
+                    "seconds": round(r.seconds, 4),
+                    "findings": [vars(f) for f in r.verdict.findings],
+                }
+                for r in self.results
+            ],
+        }
 
-def run(scanner: Scanner, samples: list[Sample]) -> RunResult:
+
+def run(scanner: Scanner, samples: list[Sample], dataset: str = "") -> RunResult:
     metrics = Metrics()
     results = []
     for sample in samples:
@@ -32,4 +52,4 @@ def run(scanner: Scanner, samples: list[Sample]) -> RunResult:
         verdict = scanner.scan(sample)
         results.append(SampleResult(sample, verdict, time.perf_counter() - start))
         metrics.add(sample.malicious, verdict.malicious)
-    return RunResult(scanner.name, results, metrics)
+    return RunResult(scanner.name, dataset, results, metrics)

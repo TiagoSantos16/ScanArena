@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ScanArena · {{ datasets|join(", ") }}</title>
+<style>
+  :root {
+    color-scheme: light;
+    --page: #f9f9f9; --ink: #191919; --ink-2: #666; --rule: #e7e7e7; --axis: #c2c2c2;
+    --accent: #257de0; --track: #cce3fd;
+    --ok: #0aac23; --warn: #fbb315; --bad: #dc3c3d;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --page: #0b0b0b; --ink: #efefef; --ink-2: #9c9c9c; --rule: #303030; --axis: #474747;
+      --accent: #338ced; --track: #0f4a96;
+    }
+  }
+  body { margin: 0; background: var(--page); color: var(--ink); font: 14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 960px; margin: 0 auto; padding: 40px 24px 80px; }
+  header { border-bottom: 1px solid var(--axis); padding-bottom: 16px; }
+  h1 { font-size: 20px; font-weight: 600; margin: 0; }
+  h2 { font-size: 15px; font-weight: 600; margin: 40px 0 4px; }
+  .meta, .note { color: var(--ink-2); margin: 4px 0 0; }
+  .note { font-size: 13px; margin-bottom: 12px; }
+
+  .tiles { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); margin-top: 24px; }
+  .tile { padding: 16px; border-left: 1px solid var(--rule); }
+  .tile:first-child { border-left: none; }
+  .tile .label { color: var(--ink-2); font-size: 13px; }
+  .tile .value { font-size: 28px; font-weight: 600; margin-top: 2px; }
+
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 7px 12px 7px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  th { color: var(--ink-2); font-weight: 500; font-size: 13px; border-bottom-color: var(--axis); }
+  td.n, th.n { font-variant-numeric: tabular-nums; text-align: right; }
+  .meter { display: inline-block; width: 64px; height: 4px; background: var(--track); border-radius: 2px; vertical-align: middle; margin-right: 8px; }
+  .meter i { display: block; height: 100%; background: var(--accent); border-radius: 2px; }
+
+  .matrix td, .matrix th { text-align: right; padding-right: 24px; }
+  .matrix td:first-child, .matrix th:first-child { text-align: left; }
+
+  .mark { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 6px; }
+  .tp .mark, .tn .mark { background: var(--ok); }
+  .fp .mark { background: var(--warn); }
+  .fn .mark { background: var(--bad); }
+  code { font: 13px ui-monospace, "Cascadia Mono", Consolas, monospace; white-space: nowrap; }
+  .rules { color: var(--ink-2); font-size: 12px; }
+
+  .filter { display: flex; gap: 16px; margin: 8px 0; font-size: 13px; }
+  .filter label { cursor: pointer; }
+  tr.hidden { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>ScanArena report</h1>
+    <p class="meta">{{ datasets|join(", ") }} · {{ rows|length }} samples · {{ runs|length }} scanner{{ "s" if runs|length != 1 }}</p>
+  </header>
+
+  {% if runs|length == 1 %}
+  {% set m = runs[0].metrics %}
+  <div class="tiles">
+    <div class="tile"><div class="label">Precision</div><div class="value">{{ "%.2f"|format(m.precision) }}</div></div>
+    <div class="tile"><div class="label">Recall</div><div class="value">{{ "%.2f"|format(m.recall) }}</div></div>
+    <div class="tile"><div class="label">F1</div><div class="value">{{ "%.2f"|format(m.f1) }}</div></div>
+    <div class="tile"><div class="label">False positive rate</div><div class="value">{{ "%.2f"|format(m.fpr) }}</div></div>
+  </div>
+  {% endif %}
+
+  <h2>Scanners</h2>
+  <p class="note">Ranked by F1. Precision: how many flags were real. Recall: how much malware was caught. False positive rate: lower is better.</p>
+  <table>
+    <tr><th>Scanner</th><th class="n">Precision</th><th class="n">Recall</th><th class="n">F1</th><th class="n">False positive rate</th></tr>
+    {% for run in runs %}
+    {% set m = run.metrics %}
+    <tr>
+      <td>{{ run.scanner }}</td>
+      <td class="n">{{ "%.3f"|format(m.precision) }}</td>
+      <td class="n">{{ "%.3f"|format(m.recall) }}</td>
+      <td class="n"><span class="meter"><i style="width: {{ (m.f1 * 100)|round }}%"></i></span>{{ "%.3f"|format(m.f1) }}</td>
+      <td class="n">{{ "%.3f"|format(m.fpr) }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+
+  <h2>Outcomes</h2>
+  <p class="note">How each scanner's verdicts split across the labeled samples.</p>
+  <table class="matrix">
+    <tr><th>Scanner</th><th class="tp"><span class="mark"></span>Caught</th><th class="fn"><span class="mark"></span>Missed</th><th class="fp"><span class="mark"></span>False alarms</th><th class="tn"><span class="mark"></span>Correctly passed</th></tr>
+    {% for run in runs %}
+    {% set m = run.metrics %}
+    <tr><td>{{ run.scanner }}</td><td class="n">{{ m.tp }}</td><td class="n">{{ m.fn }}</td><td class="n">{{ m.fp }}</td><td class="n">{{ m.tn }}</td></tr>
+    {% endfor %}
+  </table>
+
+  <h2>Samples</h2>
+  <div class="filter">
+    <label><input type="radio" name="show" value="all" checked> All</label>
+    <label><input type="radio" name="show" value="missed"> Only mistakes</label>
+  </div>
+  <table id="samples">
+    <tr><th>Sample</th><th>Label</th>{% for run in runs %}<th>{{ run.scanner }}</th>{% endfor %}</tr>
+    {% for row in rows %}
+    <tr class="{{ 'missed' if row.missed }}">
+      <td><code>{{ row.id }}</code></td>
+      <td>{{ row.label }}</td>
+      {% for cell in row.cells %}
+      <td class="{{ cell.outcome if cell }}">
+        {% if cell %}
+        <span class="mark"></span>{{ OUTCOME_NAMES[cell.outcome] }}
+        {% if cell.rules %}<div class="rules" title="{{ cell.findings|join('\n') }}">{{ cell.rules|join(", ") }}</div>{% endif %}
+        {% else %}–{% endif %}
+      </td>
+      {% endfor %}
+    </tr>
+    {% endfor %}
+  </table>
+</main>
+<script>
+  document.querySelectorAll("input[name=show]").forEach(input => input.addEventListener("change", () => {
+    const onlyMissed = input.value === "missed";
+    document.querySelectorAll("#samples tr:not(:first-child)").forEach(row =>
+      row.classList.toggle("hidden", onlyMissed && !row.classList.contains("missed")));
+  }));
+</script>
+</body>
+</html>

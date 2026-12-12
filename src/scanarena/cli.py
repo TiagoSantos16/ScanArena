@@ -1,9 +1,11 @@
 import json
+import webbrowser
 from pathlib import Path
 
 import typer
 
 from scanarena.dataset import load_dataset
+from scanarena.report import load_results, render
 from scanarena.runner import RunResult, run
 from scanarena.scanners import SCANNERS, get_scanner
 
@@ -26,14 +28,33 @@ def run_cmd(
 ) -> None:
     """Run a scanner over a dataset and report detection metrics."""
     try:
-        result = run(get_scanner(scanner), load_dataset(dataset))
+        result = run(get_scanner(scanner), load_dataset(dataset), dataset.resolve().name)
     except (KeyError, ValueError) as e:
         raise typer.BadParameter(str(e).strip("'\""))
 
     _print_summary(result, verbose)
     if output:
-        output.write_text(json.dumps(_to_dict(result), indent=2))
+        output.parent.mkdir(parents=True, exist_ok=True)
+        output.write_text(json.dumps(result.to_dict(), indent=2), encoding="utf-8")
         typer.echo(f"\nresults written to {output}")
+
+
+@app.command()
+def report(
+    paths: list[Path] = typer.Argument(..., exists=True, help="Result JSON files or folders containing them"),
+    output: Path = typer.Option(Path("report.html"), "--output", "-o"),
+    open_browser: bool = typer.Option(True, "--open/--no-open", help="Open the report in the browser"),
+) -> None:
+    """Build an HTML report from one or more run results."""
+    try:
+        runs = load_results(paths)
+    except ValueError as e:
+        raise typer.BadParameter(str(e))
+
+    output.write_text(render(runs), encoding="utf-8")
+    typer.echo(f"report written to {output}")
+    if open_browser:
+        webbrowser.open(output.resolve().as_uri())
 
 
 def _print_summary(result: RunResult, verbose: bool) -> None:
@@ -52,19 +73,3 @@ def _print_summary(result: RunResult, verbose: bool) -> None:
             kind = "false positive" if r.verdict.malicious else "false negative"
             typer.echo(f"  {r.sample.id}  ({kind})")
 
-
-def _to_dict(result: RunResult) -> dict:
-    return {
-        "scanner": result.scanner,
-        "metrics": result.metrics.summary(),
-        "samples": [
-            {
-                "id": r.sample.id,
-                "label": r.sample.label,
-                "predicted": "malicious" if r.verdict.malicious else "benign",
-                "seconds": round(r.seconds, 4),
-                "findings": [vars(f) for f in r.verdict.findings],
-            }
-            for r in result.results
-        ],
-    }

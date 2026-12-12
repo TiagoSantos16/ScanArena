@@ -1,4 +1,4 @@
-# scanarena
+# ScanArena
 
 Benchmark harness for AI agent security scanners. Point it at a labeled set of agent skills or MCP servers, pick a scanner, and get precision, recall and false-positive rate.
 
@@ -10,6 +10,17 @@ Early work in progress.
 uv sync
 uv run scanarena run tests/data --verbose
 ```
+
+## HTML report
+
+Save one or more runs as JSON, then build a report that compares them:
+
+```sh
+uv run scanarena run tests/data -o results/regex.json
+uv run scanarena report results
+```
+
+The report opens in your browser with a leaderboard, confusion matrices and a per-sample table. Pass `--no-open` to only write `report.html`.
 
 ## Dataset layout
 
