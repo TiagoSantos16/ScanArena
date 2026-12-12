@@ -1,0 +1,18 @@
+[project]
+name = "scanarena"
+version = "0.1.0"
+description = "Benchmark harness for AI agent security scanners"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = ["typer>=0.12"]
+
+[project.scripts]
+scanarena = "scanarena.cli:app"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
