@@ -35,6 +35,7 @@ class RunResult:
                 {
                     "id": r.sample.id,
                     "label": r.sample.label,
+                    "category": r.sample.category,
                     "predicted": "malicious" if r.verdict.malicious else "benign",
                     "seconds": round(r.seconds, 4),
                     "findings": [vars(f) for f in r.verdict.findings],

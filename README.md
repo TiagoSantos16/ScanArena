@@ -22,6 +22,21 @@ uv run scanarena report results
 
 The report opens in your browser with a leaderboard, confusion matrices and a per-sample table. Pass `--no-open` to only write `report.html`.
 
+## Datasets
+
+Download a public dataset and run on it:
+
+```sh
+uv run scanarena fetch malskillbench
+uv run scanarena run datasets/malskillbench --by-category
+```
+
+| name | samples | source |
+|------|---------|--------|
+| `malskillbench` | ~3.4k malicious, ~3.9k benign skills | [MalSkillBench](https://github.com/lxyeternal/MalSkillBench) ([paper](https://arxiv.org/abs/2606.07131)) |
+
+Datasets are downloaded to `datasets/` and never committed. They contain real malicious code, so your antivirus may quarantine some files. Samples are only read, never executed.
+
 ## Dataset layout
 
 ```
@@ -33,7 +48,7 @@ my-dataset/
     ...
 ```
 
-Each entry under `benign/` or `malicious/` is one sample. Samples are only read, never executed.
+Each entry under `benign/` or `malicious/` is one sample. An optional `categories.json` maps sample ids (e.g. `malicious/some-skill`) to an attack category.
 
 ## Scanners
 

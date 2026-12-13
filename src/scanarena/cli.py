@@ -1,5 +1,7 @@
 import json
+import re
 import webbrowser
+from collections import defaultdict
 from pathlib import Path
 
 import typer
@@ -8,6 +10,7 @@ from scanarena.dataset import load_dataset
 from scanarena.report import load_results, render
 from scanarena.runner import RunResult, run
 from scanarena.scanners import SCANNERS, get_scanner
+from scanarena.sources import SOURCES
 
 app = typer.Typer(no_args_is_help=True, add_completion=False)
 
@@ -25,6 +28,7 @@ def run_cmd(
     scanner: str = typer.Option("regex", "--scanner", "-s"),
     output: Path | None = typer.Option(None, "--output", "-o", help="Write results as JSON"),
     verbose: bool = typer.Option(False, "--verbose", "-v", help="Show misclassified samples"),
+    by_category: bool = typer.Option(False, "--by-category", "-c", help="Show recall per attack category"),
 ) -> None:
     """Run a scanner over a dataset and report detection metrics."""
     try:
@@ -33,10 +37,30 @@ def run_cmd(
         raise typer.BadParameter(str(e).strip("'\""))
 
     _print_summary(result, verbose)
+    if by_category:
+        _print_categories(result)
     if output:
         output.parent.mkdir(parents=True, exist_ok=True)
         output.write_text(json.dumps(result.to_dict(), indent=2), encoding="utf-8")
         typer.echo(f"\nresults written to {output}")
+
+
+@app.command()
+def fetch(
+    name: str = typer.Argument(..., help=f"Dataset to download: {', '.join(SOURCES)}"),
+    dest: Path | None = typer.Option(None, "--dest", "-d", help="Target folder, defaults to datasets/<name>"),
+) -> None:
+    """Download a public dataset of labeled skills."""
+    if name not in SOURCES:
+        raise typer.BadParameter(f"unknown dataset '{name}', available: {', '.join(SOURCES)}")
+    dest = dest or Path("datasets") / name
+    typer.echo(f"downloading {name} into {dest}...")
+    try:
+        count = SOURCES[name](dest)
+    except RuntimeError as e:
+        typer.echo(f"error: {e}", err=True)
+        raise typer.Exit(1)
+    typer.echo(f"{count} samples ready, run: scanarena run {dest.as_posix()}")
 
 
 @app.command()
@@ -73,3 +97,19 @@ def _print_summary(result: RunResult, verbose: bool) -> None:
             kind = "false positive" if r.verdict.malicious else "false negative"
             typer.echo(f"  {r.sample.id}  ({kind})")
 
+
+
+def _print_categories(result: RunResult) -> None:
+    caught = defaultdict(lambda: [0, 0])
+    for r in result.results:
+        if r.sample.malicious:
+            caught[r.sample.category or "uncategorized"][0] += r.verdict.malicious
+            caught[r.sample.category or "uncategorized"][1] += 1
+
+    typer.echo("\nrecall by category:")
+    for category, (hits, total) in sorted(caught.items(), key=lambda kv: _natural_key(kv[0])):
+        typer.echo(f"  {category:<14}{hits / total:.3f}  ({hits}/{total})")
+
+
+def _natural_key(text: str) -> list:
+    return [int(part) if part.isdigit() else part for part in re.split(r"(\d+)", text)]

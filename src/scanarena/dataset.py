@@ -1,3 +1,4 @@
+import json
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -9,6 +10,7 @@ class Sample:
     id: str
     path: Path
     label: str
+    category: str = ""
 
     @property
     def malicious(self) -> bool:
@@ -21,14 +23,20 @@ class Sample:
 
 
 def load_dataset(root: Path) -> list[Sample]:
-    """Load samples laid out as <root>/<label>/<sample>, where a sample is a file or folder."""
+    """Load samples laid out as <root>/<label>/<sample>, where a sample is a file or folder.
+
+    An optional <root>/categories.json maps sample ids to attack categories.
+    """
+    categories_file = root / "categories.json"
+    categories = json.loads(categories_file.read_text(encoding="utf-8")) if categories_file.exists() else {}
     samples = []
     for label in LABELS:
         folder = root / label
         if not folder.is_dir():
             continue
         for path in sorted(folder.iterdir()):
-            samples.append(Sample(id=f"{label}/{path.name}", path=path, label=label))
+            sample_id = f"{label}/{path.name}"
+            samples.append(Sample(sample_id, path, label, categories.get(sample_id, "")))
     if not samples:
         raise ValueError(f"no samples found in {root}")
     return samples
