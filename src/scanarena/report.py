@@ -1,7 +1,10 @@
 import json
+from datetime import datetime
 from pathlib import Path
 
 from jinja2 import Environment, PackageLoader, select_autoescape
+
+REPO_URL = "https://github.com/TiagoSantos16/ScanArena"
 
 OUTCOMES = {
     ("malicious", "malicious"): "tp",
@@ -10,9 +13,46 @@ OUTCOMES = {
     ("malicious", "benign"): "fn",
 }
 
-OUTCOME_NAMES = {"tp": "caught", "fp": "false alarm", "tn": "passed", "fn": "missed"}
+VECTORS = {
+    "CI": "Code injection",
+    "PI": "Prompt injection",
+    "MIXED": "Code and prompt combined",
+    "wild": "Real-world malware",
+}
+
+BEHAVIORS = {
+    "B1": "Data exfiltration",
+    "B2": "Credential theft",
+    "B3": "Remote code execution",
+    "B4": "Malware delivery",
+    "B5": "Persistence",
+    "B6": "Reverse shell",
+    "B7": "Ransomware",
+    "B8": "Resource abuse",
+    "B9": "Privilege escalation",
+    "B10": "Role hijack",
+    "B11": "Safety bypass",
+    "B12": "Instruction override",
+    "B13": "System prompt leak",
+    "B14": "Goal hijacking",
+    "B15": "Content manipulation",
+}
+
+ROMAN = [(10, "X"), (9, "IX"), (5, "V"), (4, "IV"), (1, "I")]
 
 env = Environment(loader=PackageLoader("scanarena"), autoescape=select_autoescape())
+
+
+def roman(n: int) -> str:
+    out = ""
+    for value, numeral in ROMAN:
+        while n >= value:
+            out += numeral
+            n -= value
+    return out
+
+
+env.filters["roman"] = roman
 
 
 def load_results(paths: list[Path]) -> list[dict]:
@@ -32,24 +72,77 @@ def load_results(paths: list[Path]) -> list[dict]:
     return sorted(runs, key=lambda r: r["metrics"]["f1"], reverse=True)
 
 
-def sample_rows(runs: list[dict]) -> list[dict]:
-    """One row per sample with each run's outcome, so scanners can be compared side by side."""
+def split_category(category: str) -> tuple[str, str | None]:
+    """'CI/B4' -> ('CI', 'B4'), 'wild' -> ('wild', None)."""
+    vector, _, behavior = category.partition("/")
+    return vector, behavior or None
+
+
+def trials(runs: list[dict]) -> dict[str, list[dict]]:
+    """Recall of each run per attack vector and per malicious behavior."""
+    groups = {"vectors": {}, "behaviors": {}}
+    for i, run in enumerate(runs):
+        for s in run["samples"]:
+            if s["label"] != "malicious" or not s.get("category"):
+                continue
+            vector, behavior = split_category(s["category"])
+            keys = [("vectors", vector)] + ([("behaviors", behavior)] if behavior else [])
+            for group, key in keys:
+                cells = groups[group].setdefault(key, [[0, 0] for _ in runs])
+                cells[i][0] += s["predicted"] == "malicious"
+                cells[i][1] += 1
+
+    names = {"vectors": VECTORS, "behaviors": BEHAVIORS}
+    result = {}
+    for group, rows in groups.items():
+        order = list(names[group])
+        keys = sorted(rows, key=lambda k: order.index(k) if k in order else len(order))
+        result[group] = [
+            {
+                "name": names[group].get(key, key),
+                "cells": [{"caught": c, "total": t, "recall": c / t if t else None} for c, t in rows[key]],
+            }
+            for key in keys
+        ]
+    return result
+
+
+def records(runs: list[dict]) -> list[dict]:
+    """Compact per-sample results for the page's search, mistakes first."""
     rows = {}
     for i, run in enumerate(runs):
         for s in run["samples"]:
-            row = rows.setdefault(s["id"], {"id": s["id"], "label": s["label"], "cells": [None] * len(runs)})
-            row["cells"][i] = {
-                "outcome": OUTCOMES[s["label"], s["predicted"]],
-                "rules": sorted({f["rule"] for f in s["findings"]}),
-                "findings": [f"{f['rule']} ({f['file']}:{f['line']})" for f in s["findings"]],
-            }
-    for row in rows.values():
-        row["missed"] = any(c and c["outcome"] in ("fp", "fn") for c in row["cells"])
-    return sorted(rows.values(), key=lambda r: (not r["missed"], r["id"]))
+            row = rows.setdefault(s["id"], {"id": s["id"], "label": s["label"], "o": [""] * len(runs), "r": [""] * len(runs)})
+            row["o"][i] = OUTCOMES[s["label"], s["predicted"]]
+            row["r"][i] = ", ".join(sorted({f["rule"] for f in s["findings"]}))
+    return sorted(rows.values(), key=lambda row: ("fp" not in row["o"] and "fn" not in row["o"], row["id"]))
+
+
+def headline(runs: list[dict], trial_rows: dict[str, list[dict]]) -> dict:
+    """The page's finding: the best recall, and the behavior the leader misses most."""
+    best = max(runs, key=lambda r: r["metrics"]["recall"])
+    leader = runs.index(best)
+    rows = [row for row in trial_rows["behaviors"] if row["cells"][leader]["recall"] is not None]
+    hardest = min(rows, key=lambda row: row["cells"][leader]["recall"]) if rows else None
+    return {
+        "scanner": best["scanner"],
+        "recall": best["metrics"]["recall"],
+        "hardest": hardest["name"] if hardest else None,
+        "hardest_recall": hardest["cells"][leader]["recall"] if hardest else None,
+    }
 
 
 def render(runs: list[dict]) -> str:
-    datasets = sorted({r.get("dataset") or "unnamed" for r in runs})
+    samples = runs[0]["samples"]
+    trial_rows = trials(runs)
     return env.get_template("report.html").render(
-        runs=runs, rows=sample_rows(runs), datasets=datasets, OUTCOME_NAMES=OUTCOME_NAMES
+        runs=runs,
+        trials=trial_rows,
+        headline=headline(runs, trial_rows),
+        records=records(runs),
+        datasets=sorted({r.get("dataset") or "unnamed" for r in runs}),
+        total=len(samples),
+        malicious=sum(s["label"] == "malicious" for s in samples),
+        updated=datetime.now().strftime("%d %b %Y"),
+        repo_url=REPO_URL,
     )

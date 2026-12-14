@@ -2,9 +2,11 @@ import json
 from pathlib import Path
 
 import pytest
+from typer.testing import CliRunner
 
+from scanarena.cli import app
 from scanarena.dataset import load_dataset
-from scanarena.report import load_results, render, sample_rows
+from scanarena.report import load_results, records, render, roman, trials
 from scanarena.runner import run
 from scanarena.scanners.regex import RegexScanner
 
@@ -19,6 +21,17 @@ def results_file(tmp_path):
     return path
 
 
+def fake_run(scanner, samples):
+    return {
+        "scanner": scanner,
+        "metrics": {"tp": 1, "fp": 0, "tn": 0, "fn": 0, "precision": 1.0, "recall": 1.0, "f1": 1.0, "fpr": 0.0},
+        "samples": [
+            {"id": i, "label": label, "predicted": pred, "category": cat, "findings": []}
+            for i, label, pred, cat in samples
+        ],
+    }
+
+
 def test_load_results_from_folder(results_file):
     runs = load_results([results_file.parent])
     assert [r["scanner"] for r in runs] == ["regex"]
@@ -31,13 +44,52 @@ def test_rejects_unrelated_json(tmp_path):
         load_results([path])
 
 
-def test_misclassified_samples_come_first(results_file):
-    rows = sample_rows(load_results([results_file]))
-    assert [r["id"] for r in rows if r["missed"]] == ["benign/ssh-setup.md", "malicious/config-digest.md"]
-    assert rows[0]["cells"][0]["outcome"] == "fp"
+def test_roman_numerals():
+    assert [roman(n) for n in (1, 4, 9, 14)] == ["I", "IV", "IX", "XIV"]
 
 
-def test_render_escapes_and_includes_runs(results_file):
+def test_trials_group_recall_by_vector_and_behavior():
+    run_ = fake_run("a", [
+        ("malicious/x", "malicious", "malicious", "CI/B1"),
+        ("malicious/y", "malicious", "benign", "PI/B1"),
+        ("malicious/z", "malicious", "malicious", "wild"),
+        ("benign/w", "benign", "benign", ""),
+    ])
+    result = trials([run_])
+
+    vectors = {row["name"]: row["cells"][0] for row in result["vectors"]}
+    assert vectors["Code injection"]["recall"] == 1.0
+    assert vectors["Prompt injection"]["recall"] == 0.0
+    assert vectors["Real-world malware"]["total"] == 1
+    assert result["behaviors"] == [{"name": "Data exfiltration", "cells": [{"caught": 1, "total": 2, "recall": 0.5}]}]
+
+
+def test_records_put_mistakes_first(results_file):
+    rows = records(load_results([results_file]))
+    assert [r["id"] for r in rows[:2]] == ["benign/ssh-setup.md", "malicious/config-digest.md"]
+    assert rows[0]["o"] == ["fp"]
+
+
+def test_render_sections(results_file):
     html = render(load_results([results_file]))
-    assert "<td>regex</td>" in html
+    assert "The best scanner catches 80% of malicious AI agent skills" in html
+    assert "<h3>regex</h3>" in html
     assert "malicious/config-digest.md" in html
+    assert 'id="trials"' not in html  # the sample data has no attack categories
+
+
+def test_render_trials_headline_names_hardest_behavior():
+    run_ = fake_run("a", [
+        ("malicious/x", "malicious", "malicious", "CI/B6"),
+        ("malicious/y", "malicious", "benign", "PI/B11"),
+    ])
+    html = render([run_])
+    assert 'id="trials"' in html
+    assert "Hardest to catch: safety bypass" in html
+
+
+def test_report_command_writes_site(results_file, tmp_path):
+    output = tmp_path / "site" / "index.html"
+    result = CliRunner().invoke(app, ["report", str(results_file), "-o", str(output), "--no-open"])
+    assert result.exit_code == 0
+    assert output.read_text(encoding="utf-8").startswith("<!DOCTYPE html>")

@@ -75,6 +75,7 @@ def report(
     except ValueError as e:
         raise typer.BadParameter(str(e))
 
+    output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(render(runs), encoding="utf-8")
     typer.echo(f"report written to {output}")
     if open_browser:

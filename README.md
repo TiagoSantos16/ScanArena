@@ -2,6 +2,8 @@
 
 Benchmark harness for AI agent security scanners. Point it at a labeled set of agent skills or MCP servers, pick a scanner, and get precision, recall and false-positive rate.
 
+**Live leaderboard: https://tiagosantos16.github.io/ScanArena/**
+
 Early work in progress.
 
 ## Quick start
@@ -20,7 +22,9 @@ uv run scanarena run tests/data -o results/regex.json
 uv run scanarena report results
 ```
 
-The report opens in your browser with a leaderboard, confusion matrices and a per-sample table. Pass `--no-open` to only write `report.html`.
+The report opens in your browser with the standings, recall per attack type and a searchable list of every sample. Pass `--no-open` to only write `report.html`.
+
+The same page is rebuilt by CI on every push to `main` and weekly, and published to GitHub Pages.
 
 ## Datasets
 

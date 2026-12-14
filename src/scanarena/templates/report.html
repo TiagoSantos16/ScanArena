@@ -3,129 +3,281 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ScanArena · {{ datasets|join(", ") }}</title>
+<title>ScanArena leaderboard</title>
+<meta name="claude:search" content="A public leaderboard that ranks security scanners for AI agent skills by how much malware they catch and how many safe skills they wrongly block. Opens on a Pompeian red band with a drawn Colosseum, then standings with 100-square tallies, bars per attack type and a searchable list of every tested skill. Also known as a benchmark or scoreboard.">
+<meta name="description" content="An open benchmark ranking security scanners for AI agent skills on thousands of labeled samples.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    color-scheme: light;
-    --page: #f9f9f9; --ink: #191919; --ink-2: #666; --rule: #e7e7e7; --axis: #c2c2c2;
-    --accent: #257de0; --track: #cce3fd;
-    --ok: #0aac23; --warn: #fbb315; --bad: #dc3c3d;
+    color-scheme: light dark;
+    --bg: light-dark(#ffffff, #140c0b);
+    --ink: light-dark(#1a1311, #f3ece6);
+    --ink-2: light-dark(#6a5f5a, #b0a39b);
+    --rule: light-dark(#ece6e2, #2d2220);
+    --red: #8f1f22; --red-2: #6f1518;
+    --stone: #efe6d6; --stone-2: #cdbd9f; --stone-3: #a8977a;
+    --sand: #d8a35a;
+    --gold: #f2c14e;
+    --accent: light-dark(#a3262a, #e0574f);
+    --s1: light-dark(#a3262a, #d6423e); --s2: light-dark(#c98a00, #c98d00); --s3: light-dark(#1f74a3, #3f9bd1);
+    --hit: light-dark(#a3262a, #e0574f); --miss: light-dark(#eee5df, #33262a);
   }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      color-scheme: dark;
-      --page: #0b0b0b; --ink: #efefef; --ink-2: #9c9c9c; --rule: #303030; --axis: #474747;
-      --accent: #338ced; --track: #0f4a96;
-    }
-  }
-  body { margin: 0; background: var(--page); color: var(--ink); font: 14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
-  main { max-width: 960px; margin: 0 auto; padding: 40px 24px 80px; }
-  header { border-bottom: 1px solid var(--axis); padding-bottom: 16px; }
-  h1 { font-size: 20px; font-weight: 600; margin: 0; }
-  h2 { font-size: 15px; font-weight: 600; margin: 40px 0 4px; }
-  .meta, .note { color: var(--ink-2); margin: 4px 0 0; }
-  .note { font-size: 13px; margin-bottom: 12px; }
+  :root[data-theme=light] { color-scheme: light; }
+  :root[data-theme=dark] { color-scheme: dark; }
+  * { box-sizing: border-box; min-width: 0; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 Inter, system-ui, "Segoe UI", sans-serif; overflow-x: clip; }
+  a { color: inherit; text-underline-offset: 3px; }
+  .band { padding: clamp(32px, 5vw, 72px) max(5vw, 16px); }
+  .inner { max-width: 1240px; margin: 0 auto; }
+  h1, h2, .roman { font-family: Cinzel, "Trajan Pro", Georgia, serif; }
+  h2 { font-size: clamp(26px, 3.4vw, 36px); line-height: 1.1; margin: 0 0 8px; }
+  .lede { color: var(--ink-2); max-width: 640px; margin: 0 0 32px; }
+  .num { font-variant-numeric: tabular-nums; }
 
-  .tiles { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); margin-top: 24px; }
-  .tile { padding: 16px; border-left: 1px solid var(--rule); }
-  .tile:first-child { border-left: none; }
-  .tile .label { color: var(--ink-2); font-size: 13px; }
-  .tile .value { font-size: 28px; font-weight: 600; margin-top: 2px; }
+  /* hero */
+  .hero { background: linear-gradient(170deg, var(--red) 0%, var(--red-2) 100%); color: #fbf3ea; padding-bottom: 0; }
+  .hero .inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 40px; align-items: end; }
+  .brand { font-family: Cinzel, Georgia, serif; font-weight: 700; font-size: 18px; letter-spacing: .04em; margin: 0 0 28px; color: var(--gold); }
+  .hero h1 { font-size: clamp(32px, 4.4vw, 52px); line-height: 1.05; margin: 0; font-weight: 700; }
+  .hero p { font-size: 17px; max-width: 520px; margin: 18px 0 0; color: #f1ddd0; }
+  .figures { display: flex; flex-wrap: wrap; gap: 28px; margin: 32px 0 40px; }
+  .figures b { display: block; font-size: 30px; font-weight: 600; color: var(--gold); line-height: 1.1; }
+  .figures span { font-size: 14px; color: #ecd2c3; }
+  .hero svg { display: block; width: 100%; height: auto; }
+  .cta { display: inline-block; margin-top: 4px; padding: 12px 18px; background: var(--gold); color: #2a1406; font-weight: 600; text-decoration: none; border-radius: 4px; }
+  .cta:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 
-  table { width: 100%; border-collapse: collapse; }
-  th, td { text-align: left; padding: 7px 12px 7px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
-  th { color: var(--ink-2); font-weight: 500; font-size: 13px; border-bottom-color: var(--axis); }
-  td.n, th.n { font-variant-numeric: tabular-nums; text-align: right; }
-  .meter { display: inline-block; width: 64px; height: 4px; background: var(--track); border-radius: 2px; vertical-align: middle; margin-right: 8px; }
-  .meter i { display: block; height: 100%; background: var(--accent); border-radius: 2px; }
+  /* how it works */
+  .how { background: var(--sand); color: #2a1406; padding-block: 28px; }
+  .how .inner { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .how div { display: flex; gap: 14px; align-items: baseline; }
+  .how .roman { font-size: 26px; font-weight: 700; color: var(--red-2); }
+  .how p { margin: 0; font-size: 15px; }
+  .how strong { display: block; }
 
-  .matrix td, .matrix th { text-align: right; padding-right: 24px; }
-  .matrix td:first-child, .matrix th:first-child { text-align: left; }
+  /* standings */
+  .contender { display: grid; grid-template-columns: 64px minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr) 80px; gap: 24px; align-items: center; padding: 22px 0; border-top: 1px solid var(--rule); }
+  .contender:last-child { border-bottom: 1px solid var(--rule); }
+  .contender .roman { font-size: 34px; font-weight: 700; color: var(--accent); text-align: center; }
+  .contender h3 { margin: 0; font-size: 20px; }
+  .contender .champ { font-size: 13px; color: var(--ink-2); }
+  .tally { display: flex; gap: 14px; align-items: center; }
+  .squares { display: grid; grid-template-columns: repeat(10, 7px); gap: 2px; flex: none; }
+  .squares i { width: 7px; height: 7px; background: var(--miss); border-radius: 1px; }
+  .squares i.on { background: var(--hit); }
+  .squares.false i.on { background: var(--ink-2); }
+  .tally p { margin: 0; font-size: 14px; color: var(--ink-2); }
+  .tally b { display: block; font-size: 24px; color: var(--ink); font-weight: 600; }
+  .score { text-align: right; }
+  .score b { display: block; font-size: 26px; font-weight: 600; }
+  .score span { font-size: 12px; color: var(--ink-2); }
 
-  .mark { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 6px; }
-  .tp .mark, .tn .mark { background: var(--ok); }
-  .fp .mark { background: var(--warn); }
-  .fn .mark { background: var(--bad); }
+  /* trials */
+  .trials { background: light-dark(#f7f1ec, #1c1312); }
+  .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; }
+  .cols h3 { font-size: 15px; margin: 0 0 12px; }
+  .bar { display: grid; grid-template-columns: minmax(0, 190px) minmax(0, 1fr); gap: 12px; align-items: center; margin-bottom: 10px; font-size: 14px; }
+  .track { display: grid; gap: 3px; }
+  .fill { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink-2); }
+  .fill i { display: block; height: 12px; border-radius: 0 3px 3px 0; background: var(--s1); }
+  .fill.s2 i { background: var(--s2); } .fill.s3 i { background: var(--s3); }
+  .keys { display: flex; gap: 18px; font-size: 13px; color: var(--ink-2); margin-bottom: 20px; flex-wrap: wrap; }
+  .keys i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; background: var(--s1); }
+  .keys .s2 i { background: var(--s2); } .keys .s3 i { background: var(--s3); }
+
+  /* records */
+  .controls { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
+  input, select { font: inherit; font-size: 16px; color: var(--ink); background: var(--bg); border: 1px solid light-dark(#d9cfc8, #4a3a36); border-radius: 4px; padding: 10px 12px; min-height: 44px; }
+  input { flex: 1 1 260px; }
+  .scroll { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th { text-align: left; font-size: 13px; font-weight: 500; color: var(--ink-2); padding: 8px 16px 8px 0; border-bottom: 1px solid var(--ink-2); }
+  td { padding: 10px 16px 10px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
   code { font: 13px ui-monospace, "Cascadia Mono", Consolas, monospace; overflow-wrap: anywhere; }
-  .rules { color: var(--ink-2); font-size: 12px; }
+  .verdict { font-weight: 500; }
+  .verdict.fn { color: var(--accent); } .verdict.fp { color: light-dark(#8a5a00, #e0a63a); }
+  .verdict.tp, .verdict.tn { color: var(--ink-2); font-weight: 400; }
+  .rules { display: block; font-size: 13px; color: var(--ink-2); }
+  #count { font-size: 14px; color: var(--ink-2); }
 
-  .filter { display: flex; gap: 16px; margin: 8px 0; font-size: 13px; }
-  .filter label { cursor: pointer; }
-  tr.hidden { display: none; }
+  footer { background: var(--red-2); color: #ecd2c3; font-size: 14px; }
+  footer p { margin: 4px 0; }
+
+  @media (max-width: 860px) {
+    .hero .inner, .cols, .how .inner { grid-template-columns: minmax(0, 1fr); }
+    .contender { grid-template-columns: 48px minmax(0, 1fr) 64px; }
+    .contender .tally { grid-column: 2 / -1; }
+  }
+  @media (max-width: 600px) {
+    .bar { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+    table { font-size: 13px; }
+  }
 </style>
 </head>
 <body>
-<main>
-  <header>
-    <h1>ScanArena report</h1>
-    <p class="meta">{{ datasets|join(", ") }} · {{ rows|length }} samples · {{ runs|length }} scanner{{ "s" if runs|length != 1 }}</p>
-  </header>
 
-  {% if runs|length == 1 %}
-  {% set m = runs[0].metrics %}
-  <div class="tiles">
-    <div class="tile"><div class="label">Precision</div><div class="value">{{ "%.2f"|format(m.precision) }}</div></div>
-    <div class="tile"><div class="label">Recall</div><div class="value">{{ "%.2f"|format(m.recall) }}</div></div>
-    <div class="tile"><div class="label">F1</div><div class="value">{{ "%.2f"|format(m.f1) }}</div></div>
-    <div class="tile"><div class="label">False positive rate</div><div class="value">{{ "%.2f"|format(m.fpr) }}</div></div>
+<header class="band hero">
+  <div class="inner">
+    <div>
+      <p class="brand">ScanArena</p>
+      <h1>The best scanner catches {{ (headline.recall * 100)|round|int }}% of malicious AI agent skills</h1>
+      <p>Agent skills are plugins that coding assistants install and run. Security scanners promise to stop the dangerous ones. ScanArena puts every scanner through the same {{ "{:,}".format(total) }} real skills and keeps score.</p>
+      <div class="figures">
+        <div><b class="num">{{ "{:,}".format(total) }}</b><span>skills tested</span></div>
+        <div><b class="num">{{ "{:,}".format(malicious) }}</b><span>known malicious</span></div>
+        <div><b class="num">{{ runs|length }}</b><span>scanner{{ "s" if runs|length != 1 }} in the arena</span></div>
+      </div>
+      <p style="margin-bottom:40px"><a class="cta" href="#standings">See the standings</a></p>
+    </div>
+    {% include "colosseum.svg" %}
   </div>
-  {% endif %}
+</header>
 
-  <h2>Scanners</h2>
-  <p class="note">Ranked by F1. Precision: how many flags were real. Recall: how much malware was caught. False positive rate: lower is better.</p>
-  <table>
-    <tr><th>Scanner</th><th class="n">Precision</th><th class="n">Recall</th><th class="n">F1</th><th class="n">False positive rate</th></tr>
+<section class="how band" aria-label="How it works">
+  <div class="inner">
+    <div><span class="roman">I</span><p><strong>The contenders</strong>Security scanners that check a skill before you install it.</p></div>
+    <div><span class="roman">II</span><p><strong>The trials</strong>Thousands of real skills where the truth is already known.</p></div>
+    <div><span class="roman">III</span><p><strong>The verdict</strong>Malware caught versus safe skills wrongly blocked.</p></div>
+  </div>
+</section>
+
+<section class="band" id="standings">
+  <div class="inner">
+    <h2>The standings</h2>
+    <p class="lede">Each square is one skill out of a hundred. Red squares on the left are malware the scanner caught. Grey squares on the right are safe skills it blocked by mistake. The score balances both, higher is better.</p>
     {% for run in runs %}
     {% set m = run.metrics %}
-    <tr>
-      <td>{{ run.scanner }}</td>
-      <td class="n">{{ "%.3f"|format(m.precision) }}</td>
-      <td class="n">{{ "%.3f"|format(m.recall) }}</td>
-      <td class="n"><span class="meter"><i style="width: {{ (m.f1 * 100)|round }}%"></i></span>{{ "%.3f"|format(m.f1) }}</td>
-      <td class="n">{{ "%.3f"|format(m.fpr) }}</td>
-    </tr>
+    {% set caught = (m.recall * 100)|round|int %}
+    {% set wrong = (m.fpr * 100)|round|int %}
+    <div class="contender">
+      <div class="roman">{{ loop.index|roman }}</div>
+      <div><h3>{{ run.scanner }}</h3>{% if loop.first and runs|length > 1 %}<span class="champ">Current champion</span>{% endif %}</div>
+      <div class="tally">
+        <div class="squares" aria-hidden="true">{% for i in range(100) %}<i{% if i < caught %} class="on"{% endif %}></i>{% endfor %}</div>
+        <p><b class="num">{{ caught }} of 100</b>malicious skills caught</p>
+      </div>
+      <div class="tally">
+        <div class="squares false" aria-hidden="true">{% for i in range(100) %}<i{% if i < wrong %} class="on"{% endif %}></i>{% endfor %}</div>
+        <p><b class="num">{{ wrong }} of 100</b>safe skills wrongly blocked</p>
+      </div>
+      <div class="score"><b class="num">{{ "%.2f"|format(m.f1) }}</b><span>score (F1)</span></div>
+    </div>
     {% endfor %}
-  </table>
-
-  <h2>Outcomes</h2>
-  <p class="note">How each scanner's verdicts split across the labeled samples.</p>
-  <table class="matrix">
-    <tr><th>Scanner</th><th class="tp"><span class="mark"></span>Caught</th><th class="fn"><span class="mark"></span>Missed</th><th class="fp"><span class="mark"></span>False alarms</th><th class="tn"><span class="mark"></span>Correctly passed</th></tr>
-    {% for run in runs %}
-    {% set m = run.metrics %}
-    <tr><td>{{ run.scanner }}</td><td class="n">{{ m.tp }}</td><td class="n">{{ m.fn }}</td><td class="n">{{ m.fp }}</td><td class="n">{{ m.tn }}</td></tr>
-    {% endfor %}
-  </table>
-
-  <h2>Samples</h2>
-  <div class="filter">
-    <label><input type="radio" name="show" value="all" checked> All</label>
-    <label><input type="radio" name="show" value="missed"> Only mistakes</label>
   </div>
-  <table id="samples">
-    <tr><th>Sample</th><th>Label</th>{% for run in runs %}<th>{{ run.scanner }}</th>{% endfor %}</tr>
-    {% for row in rows %}
-    <tr class="{{ 'missed' if row.missed }}">
-      <td><code>{{ row.id }}</code></td>
-      <td>{{ row.label }}</td>
-      {% for cell in row.cells %}
-      <td class="{{ cell.outcome if cell }}">
-        {% if cell %}
-        <span class="mark"></span>{{ OUTCOME_NAMES[cell.outcome] }}
-        {% if cell.rules %}<div class="rules" title="{{ cell.findings|join('\n') }}">{{ cell.rules|join(", ") }}</div>{% endif %}
-        {% else %}–{% endif %}
-      </td>
+</section>
+
+{% if trials.vectors %}
+<section class="band trials" id="trials">
+  <div class="inner">
+    <h2>{% if headline.hardest %}Hardest to catch: {{ headline.hardest|lower }}{% else %}The trials{% endif %}</h2>
+    <p class="lede">Share of malicious skills caught, split by how the attack is hidden and what it tries to do.{% if headline.hardest %} The leader catches only {{ (headline.hardest_recall * 100)|round|int }}% of {{ headline.hardest|lower }} attacks.{% endif %}</p>
+    {% if runs|length > 1 %}
+    <div class="keys">{% for run in runs[:3] %}<span class="s{{ loop.index }}"><i></i>{{ run.scanner }}</span>{% endfor %}</div>
+    {% endif %}
+    <div class="cols">
+      {% for group, title in (("vectors", "How the attack is hidden"), ("behaviors", "What the attack does")) %}
+      <div>
+        <h3>{{ title }}</h3>
+        {% for row in trials[group] %}
+        <div class="bar">
+          <span>{{ row.name }}</span>
+          <div class="track">
+            {% for c in row.cells %}
+            {% if c.recall is not none %}
+            <div class="fill s{{ [loop.index, 3]|min }}" title="{{ runs[loop.index0].scanner }}: {{ c.caught }} of {{ c.total }} caught"><i style="width: {{ [c.recall * 85, 0.5]|max }}%"></i>{{ (c.recall * 100)|round|int }}%</div>
+            {% endif %}
+            {% endfor %}
+          </div>
+        </div>
+        {% endfor %}
+      </div>
       {% endfor %}
-    </tr>
-    {% endfor %}
-  </table>
-</main>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="band" id="records">
+  <div class="inner">
+    <h2>Look up a skill</h2>
+    <p class="lede">Every tested skill with each scanner's verdict. Mistakes come first.</p>
+    <div class="controls">
+      <input id="search" type="search" placeholder="Search by skill name" aria-label="Search by skill name">
+      <select id="filter" aria-label="Show">
+        <option value="all">All skills</option>
+        <option value="fn">Missed malware</option>
+        <option value="fp">False alarms</option>
+      </select>
+    </div>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Skill</th><th>Truth</th>{% for run in runs %}<th>{{ run.scanner }}</th>{% endfor %}</tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <p id="count"></p>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="inner">
+    <p>Updated {{ updated }} · dataset: {{ datasets|join(", ") }}. Samples are only read by the scanners, never run.</p>
+    <p>Open source on <a href="{{ repo_url }}">GitHub</a>. Want your scanner in the arena? Open an issue or a pull request.</p>
+  </div>
+</footer>
+
+<script id="data" type="application/json">{{ {"records": records}|tojson }}</script>
 <script>
-  document.querySelectorAll("input[name=show]").forEach(input => input.addEventListener("change", () => {
-    const onlyMissed = input.value === "missed";
-    document.querySelectorAll("#samples tr:not(:first-child)").forEach(row =>
-      row.classList.toggle("hidden", onlyMissed && !row.classList.contains("missed")));
-  }));
+{
+  const { records } = JSON.parse(document.getElementById("data").textContent);
+  const verdicts = { tp: "caught", tn: "passed", fp: "false alarm", fn: "missed" };
+  const limit = 100;
+  const tbody = document.getElementById("rows");
+  const search = document.getElementById("search");
+  const filter = document.getElementById("filter");
+  const count = document.getElementById("count");
+
+  const cell = (outcome, rules) => {
+    const td = document.createElement("td");
+    const verdict = document.createElement("span");
+    verdict.className = `verdict ${outcome}`;
+    verdict.textContent = verdicts[outcome] || "–";
+    td.append(verdict);
+    if (rules) {
+      const small = document.createElement("span");
+      small.className = "rules";
+      small.textContent = rules;
+      td.append(small);
+    }
+    return td;
+  };
+
+  const render = () => {
+    const q = search.value.trim().toLowerCase();
+    const f = filter.value;
+    const matches = records.filter(r => r.id.toLowerCase().includes(q) && (f === "all" || r.o.includes(f)));
+    tbody.replaceChildren(...matches.slice(0, limit).map(r => {
+      const tr = document.createElement("tr");
+      const name = document.createElement("td");
+      const code = document.createElement("code");
+      code.textContent = r.id.split("/").slice(1).join("/");
+      name.append(code);
+      const truth = document.createElement("td");
+      truth.textContent = r.label === "benign" ? "safe" : "malicious";
+      tr.append(name, truth, ...r.o.map((o, i) => cell(o, r.r[i])));
+      return tr;
+    }));
+    count.textContent = matches.length > limit
+      ? `Showing ${limit} of ${matches.length.toLocaleString()} skills. Search to narrow down.`
+      : `${matches.length.toLocaleString()} skills`;
+  };
+
+  search.addEventListener("input", render);
+  filter.addEventListener("change", render);
+  render();
+}
 </script>
 </body>
 </html>
