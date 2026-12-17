@@ -25,6 +25,10 @@ jobs:
       - run: uv sync
       - run: uv run pytest
       - run: uv run scanarena fetch malskillbench
+      - name: Install external scanners
+        run: |
+          uv tool install cisco-ai-skill-scanner==2.3.3
+          uv tool install --python 3.13 skillspector==2.14.0
       - name: Run every scanner
         run: |
           for scanner in $(uv run scanarena scanners); do

@@ -40,13 +40,17 @@ def fetch_malskillbench(dest: Path) -> int:
 
 
 def _list_files(repo: str) -> dict[str, str]:
-    """Map each dataset file to its blob id, skipping registry metadata that would leak the label."""
+    """Map each dataset file to its blob id, skipping metadata that is not part of a skill.
+
+    That is _meta.json, which would leak the label, and loose files next to the
+    skill folders such as _source_inventory.txt.
+    """
     files = {}
     for entry in _git(repo, "ls-tree", "-r", "-z", "HEAD", SKILLS_DIR).split("\0"):
         if not entry:
             continue
         info, path = entry.split("\t", 1)
-        if not path.endswith("/_meta.json"):
+        if not path.endswith("/_meta.json") and path.count("/") > SKILLS_DIR.count("/") + 1:
             files[path] = info.split()[2]
     return files
 

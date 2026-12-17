@@ -56,8 +56,17 @@ Each entry under `benign/` or `malicious/` is one sample. An optional `categorie
 
 ## Scanners
 
-| name    | description                                   |
-|---------|-----------------------------------------------|
-| `regex` | Baseline: flags a sample when any rule matches |
+| name           | scanner | blocks a skill when |
+|----------------|---------|---------------------|
+| `regex`        | ScanArena's own baseline | any of its rules matches |
+| `cisco`        | [Cisco AI Defense skill-scanner](https://github.com/cisco-ai-defense/skill-scanner), rules only | a finding is HIGH or CRITICAL |
+| `skillspector` | [NVIDIA SkillSpector](https://github.com/NVIDIA/skillspector), `--no-llm` | it recommends `DO_NOT_INSTALL` |
 
-List them with `scanarena scanners`.
+List them with `scanarena scanners`. External scanners run as separate tools, install them first:
+
+```sh
+uv tool install cisco-ai-skill-scanner
+uv tool install --python 3.13 skillspector
+```
+
+Both can also use an LLM judge, which needs an API key and is not part of the weekly run. CI pins the versions it installs, see `.github/workflows/pages.yml`.

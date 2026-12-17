@@ -21,6 +21,8 @@ class SampleResult:
 @dataclass
 class RunResult:
     scanner: str
+    title: str
+    mode: str
     dataset: str
     results: list[SampleResult]
     metrics: Metrics
@@ -28,6 +30,8 @@ class RunResult:
     def to_dict(self) -> dict:
         return {
             "scanner": self.scanner,
+            "title": self.title,
+            "mode": self.mode,
             "dataset": self.dataset,
             "created": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "metrics": self.metrics.summary(),
@@ -46,11 +50,21 @@ class RunResult:
 
 
 def run(scanner: Scanner, samples: list[Sample], dataset: str = "") -> RunResult:
+    if hasattr(scanner, "scan_all"):
+        start = time.perf_counter()
+        verdicts = scanner.scan_all(samples)
+        # batch tools only report a total, so spread it evenly
+        times = [(time.perf_counter() - start) / max(len(samples), 1)] * len(samples)
+    else:
+        verdicts, times = [], []
+        for sample in samples:
+            start = time.perf_counter()
+            verdicts.append(scanner.scan(sample))
+            times.append(time.perf_counter() - start)
+
     metrics = Metrics()
     results = []
-    for sample in samples:
-        start = time.perf_counter()
-        verdict = scanner.scan(sample)
-        results.append(SampleResult(sample, verdict, time.perf_counter() - start))
+    for sample, verdict, seconds in zip(samples, verdicts, times):
+        results.append(SampleResult(sample, verdict, seconds))
         metrics.add(sample.malicious, verdict.malicious)
-    return RunResult(scanner.name, dataset, results, metrics)
+    return RunResult(scanner.name, scanner.title, scanner.mode, dataset, results, metrics)

@@ -32,9 +32,16 @@ def run_cmd(
 ) -> None:
     """Run a scanner over a dataset and report detection metrics."""
     try:
-        result = run(get_scanner(scanner), load_dataset(dataset), dataset.resolve().name)
-    except (KeyError, ValueError) as e:
+        selected = get_scanner(scanner)
+    except KeyError as e:
         raise typer.BadParameter(str(e).strip("'\""))
+    try:
+        result = run(selected, load_dataset(dataset), dataset.resolve().name)
+    except ValueError as e:
+        raise typer.BadParameter(str(e))
+    except RuntimeError as e:
+        typer.echo(f"error: {e}", err=True)
+        raise typer.Exit(1)
 
     _print_summary(result, verbose)
     if by_category:

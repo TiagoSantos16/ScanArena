@@ -73,7 +73,7 @@ def test_records_put_mistakes_first(results_file):
 def test_render_sections(results_file):
     html = render(load_results([results_file]))
     assert "The best scanner catches 80% of malicious AI agent skills" in html
-    assert "<h3>regex</h3>" in html
+    assert "<h3>Regex baseline</h3>" in html
     assert "malicious/config-digest.md" in html
     assert 'id="trials"' not in html  # the sample data has no attack categories
 

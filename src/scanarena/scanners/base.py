@@ -19,5 +19,7 @@ class Verdict:
 
 class Scanner(Protocol):
     name: str
+    title: str
+    mode: str
 
     def scan(self, sample: Sample) -> Verdict: ...

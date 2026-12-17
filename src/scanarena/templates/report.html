@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ScanArena leaderboard</title>
-<meta name="claude:search" content="A public leaderboard that ranks security scanners for AI agent skills by how much malware they catch and how many safe skills they wrongly block. Opens on a Pompeian red band with a drawn Colosseum, then standings with 100-square tallies, bars per attack type and a searchable list of every tested skill. Also known as a benchmark or scoreboard.">
 <meta name="description" content="An open benchmark ranking security scanners for AI agent skills on thousands of labeled samples.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -153,7 +152,7 @@
     {% set wrong = (m.fpr * 100)|round|int %}
     <div class="contender">
       <div class="roman">{{ loop.index|roman }}</div>
-      <div><h3>{{ run.scanner }}</h3>{% if loop.first and runs|length > 1 %}<span class="champ">Current champion</span>{% endif %}</div>
+      <div><h3>{{ run.title or run.scanner }}</h3><span class="champ">{% if loop.first and runs|length > 1 %}Current champion · {% endif %}{{ run.mode }}</span></div>
       <div class="tally">
         <div class="squares" aria-hidden="true">{% for i in range(100) %}<i{% if i < caught %} class="on"{% endif %}></i>{% endfor %}</div>
         <p><b class="num">{{ caught }} of 100</b>malicious skills caught</p>
@@ -172,9 +171,9 @@
 <section class="band trials" id="trials">
   <div class="inner">
     <h2>{% if headline.hardest %}Hardest to catch: {{ headline.hardest|lower }}{% else %}The trials{% endif %}</h2>
-    <p class="lede">Share of malicious skills caught, split by how the attack is hidden and what it tries to do.{% if headline.hardest %} The leader catches only {{ (headline.hardest_recall * 100)|round|int }}% of {{ headline.hardest|lower }} attacks.{% endif %}</p>
+    <p class="lede">Share of malicious skills caught, split by how the attack is hidden and what it tries to do.{% if headline.hardest %}{% set pct = (headline.hardest_recall * 100)|round|int %} The leader catches {% if pct %}only {{ pct }}%{% else %}none{% endif %} of the {{ headline.hardest|lower }} attacks.{% endif %}</p>
     {% if runs|length > 1 %}
-    <div class="keys">{% for run in runs[:3] %}<span class="s{{ loop.index }}"><i></i>{{ run.scanner }}</span>{% endfor %}</div>
+    <div class="keys">{% for run in runs[:3] %}<span class="s{{ loop.index }}"><i></i>{{ run.title or run.scanner }}</span>{% endfor %}</div>
     {% endif %}
     <div class="cols">
       {% for group, title in (("vectors", "How the attack is hidden"), ("behaviors", "What the attack does")) %}
@@ -186,7 +185,7 @@
           <div class="track">
             {% for c in row.cells %}
             {% if c.recall is not none %}
-            <div class="fill s{{ [loop.index, 3]|min }}" title="{{ runs[loop.index0].scanner }}: {{ c.caught }} of {{ c.total }} caught"><i style="width: {{ [c.recall * 85, 0.5]|max }}%"></i>{{ (c.recall * 100)|round|int }}%</div>
+            <div class="fill s{{ [loop.index, 3]|min }}" title="{{ runs[loop.index0].title or runs[loop.index0].scanner }}: {{ c.caught }} of {{ c.total }} caught"><i style="width: {{ [c.recall * 85, 0.5]|max }}%"></i>{{ (c.recall * 100)|round|int }}%</div>
             {% endif %}
             {% endfor %}
           </div>

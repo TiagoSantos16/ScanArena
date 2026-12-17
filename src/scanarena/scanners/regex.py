@@ -21,6 +21,8 @@ class RegexScanner:
     """Baseline that flags a sample when any rule matches."""
 
     name = "regex"
+    title = "Regex baseline"
+    mode = "ScanArena's yardstick"
 
     def scan(self, sample: Sample) -> Verdict:
         findings = []
