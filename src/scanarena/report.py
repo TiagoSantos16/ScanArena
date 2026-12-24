@@ -5,6 +5,7 @@ from pathlib import Path
 from jinja2 import Environment, PackageLoader, select_autoescape
 
 REPO_URL = "https://github.com/TiagoSantos16/ScanArena"
+PODIUM = 3  # the trials chart compares the top three
 
 OUTCOMES = {
     ("malicious", "malicious"): "tp",
@@ -119,24 +120,24 @@ def records(runs: list[dict]) -> list[dict]:
 
 
 def headline(runs: list[dict], trial_rows: dict[str, list[dict]]) -> dict:
-    """The page's finding: the best recall, and the behavior the leader misses most."""
-    best = max(runs, key=lambda r: r["metrics"]["recall"])
-    leader = runs.index(best)
-    rows = [row for row in trial_rows["behaviors"] if row["cells"][leader]["recall"] is not None]
-    hardest = min(rows, key=lambda row: row["cells"][leader]["recall"]) if rows else None
+    """The page's finding: how much the champion catches, and the behavior it misses most."""
+    champion = runs[0]
+    rows = [row for row in trial_rows["behaviors"] if row["cells"][0]["recall"] is not None]
+    hardest = min(rows, key=lambda row: row["cells"][0]["recall"]) if rows else None
     return {
-        "scanner": best["scanner"],
-        "recall": best["metrics"]["recall"],
+        "scanner": champion["scanner"],
+        "recall": champion["metrics"]["recall"],
         "hardest": hardest["name"] if hardest else None,
-        "hardest_recall": hardest["cells"][leader]["recall"] if hardest else None,
+        "hardest_recall": hardest["cells"][0]["recall"] if hardest else None,
     }
 
 
 def render(runs: list[dict]) -> str:
     samples = runs[0]["samples"]
-    trial_rows = trials(runs)
+    trial_rows = trials(runs[:PODIUM])
     return env.get_template("report.html").render(
         runs=runs,
+        podium=min(len(runs), PODIUM),
         trials=trial_rows,
         headline=headline(runs, trial_rows),
         records=records(runs),

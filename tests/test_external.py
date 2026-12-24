@@ -7,6 +7,8 @@ from scanarena.dataset import load_dataset
 from scanarena.scanners.base import Verdict
 from scanarena.scanners.cisco import CiscoScanner
 from scanarena.scanners.external import ExternalScanner
+from scanarena.scanners.skillhawk import SkillHawkScanner
+from scanarena.scanners.skillshield import SkillShieldScanner
 from scanarena.scanners.skillspector import SkillSpectorScanner
 
 DATA = Path(__file__).parent / "data"
@@ -97,3 +99,43 @@ def test_hanging_tool_counts_as_not_blocked():
     verdicts = Hangs().scan_all(load_dataset(DATA)[:2])
     assert [v.malicious for v in verdicts] == [False, False]
     assert verdicts[0].findings[0].rule == "timeout"
+
+
+def test_skillshield_groups_files_by_skill():
+    report = {"results": [
+        {"skill": "0/SKILL.md", "risk_level": "SAFE", "findings": []},
+        {"skill": "0/run.py", "risk_level": "CRITICAL", "findings": [{"id": "SG-002", "severity": "critical"}]},
+        {"skill": "1/SKILL.md", "risk_level": "MEDIUM", "findings": [{"id": "SG-009", "severity": "medium"}]},
+    ]}
+    verdicts = SkillShieldScanner().parse(report)
+    assert verdicts["0"].malicious and verdicts["0"].findings[0].file == "run.py"
+    assert not verdicts["1"].malicious
+
+
+def test_skillhawk_only_lists_flagged_skills():
+    report = {"findings": [
+        {"ruleId": "SH002", "severity": "critical", "file": "1/SKILL.md", "line": 4},
+        {"ruleId": "SH007", "severity": "medium", "file": "2/SKILL.md", "line": 9},
+    ]}
+    assert list(SkillHawkScanner().parse(report)) == ["1"]
+
+
+def test_crashing_tool_counts_as_not_blocked():
+    class CrashesOnIgnore(FakeScanner):
+        def command(self, skills, report):
+            crash = "if any('ignore' in f.read_text().lower() for f in Path(sys.argv[1]).rglob('*') if f.is_file()):\n    raise SystemExit(1)\n"
+            return [self.tool, "-c", "import sys\nfrom pathlib import Path\n" + crash + FAKE_TOOL, str(skills), str(report)]
+
+    samples = load_dataset(DATA)
+    verdicts = CrashesOnIgnore().scan_all(samples)
+    crashed = [s.id for s, v in zip(samples, verdicts) if v.findings and v.findings[0].rule == "error"]
+    assert crashed == ["malicious/override-notes.md"]
+
+
+def test_tool_that_always_crashes_is_an_error():
+    class Crashes(FakeScanner):
+        def command(self, skills, report):
+            return [self.tool, "-c", "raise SystemExit(1)"]
+
+    with pytest.raises(RuntimeError, match="crashed on 2 of 2"):
+        Crashes().scan_all(load_dataset(DATA)[:2])

@@ -32,7 +32,7 @@ class SkillSpectorScanner(ExternalScanner):
             findings = [
                 Finding(i["id"], i["location"]["file"], i["location"].get("start_line") or 0)
                 for i in skill.get("issues", [])
-                if i["severity"] in BLOCKING
+                if blocked and i["severity"] in BLOCKING
             ]
             verdicts[Path(skill["skill"]["source"]).name] = Verdict(blocked, findings)
         return verdicts

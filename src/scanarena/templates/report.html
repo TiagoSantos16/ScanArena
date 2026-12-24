@@ -94,6 +94,9 @@
   table { width: 100%; border-collapse: collapse; font-size: 14px; }
   th { text-align: left; font-size: 13px; font-weight: 500; color: var(--ink-2); padding: 8px 16px 8px 0; border-bottom: 1px solid var(--ink-2); }
   td { padding: 10px 16px 10px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  th, td { min-width: 110px; overflow-wrap: anywhere; }
+  th:first-child, td:first-child { min-width: 160px; }
+  th:nth-child(2), td:nth-child(2) { min-width: 80px; }
   code { font: 13px ui-monospace, "Cascadia Mono", Consolas, monospace; overflow-wrap: anywhere; }
   .verdict { font-weight: 500; }
   .verdict.fn { color: var(--accent); } .verdict.fp { color: light-dark(#8a5a00, #e0a63a); }
@@ -171,9 +174,9 @@
 <section class="band trials" id="trials">
   <div class="inner">
     <h2>{% if headline.hardest %}Hardest to catch: {{ headline.hardest|lower }}{% else %}The trials{% endif %}</h2>
-    <p class="lede">Share of malicious skills caught, split by how the attack is hidden and what it tries to do.{% if headline.hardest %}{% set pct = (headline.hardest_recall * 100)|round|int %} The leader catches {% if pct %}only {{ pct }}%{% else %}none{% endif %} of the {{ headline.hardest|lower }} attacks.{% endif %}</p>
+    <p class="lede">Share of malicious skills the top {{ podium }} scanners caught, split by how the attack is hidden and what it tries to do.{% if headline.hardest %}{% set pct = (headline.hardest_recall * 100)|round|int %} The leader catches {% if pct %}only {{ pct }}%{% else %}none{% endif %} of the {{ headline.hardest|lower }} attacks.{% endif %}</p>
     {% if runs|length > 1 %}
-    <div class="keys">{% for run in runs[:3] %}<span class="s{{ loop.index }}"><i></i>{{ run.title or run.scanner }}</span>{% endfor %}</div>
+    <div class="keys">{% for run in runs[:podium] %}<span class="s{{ loop.index }}"><i></i>{{ run.title or run.scanner }}</span>{% endfor %}</div>
     {% endif %}
     <div class="cols">
       {% for group, title in (("vectors", "How the attack is hidden"), ("behaviors", "What the attack does")) %}

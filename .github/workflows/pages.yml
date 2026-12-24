@@ -29,6 +29,9 @@ jobs:
         run: |
           uv tool install cisco-ai-skill-scanner==2.3.3
           uv tool install --python 3.13 skillspector==2.14.0
+          uv tool install skillshield==1.5.0
+          uv tool install razin==1.6.0
+          npm install -g @cc-audit/cc-audit@3.2.14 github:Berserk-hub150/skillhawk#54a8ff3
       - name: Run every scanner
         run: |
           for scanner in $(uv run scanarena scanners); do
