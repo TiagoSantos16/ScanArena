@@ -4,7 +4,26 @@ Benchmark harness for AI agent security scanners. Point it at a labeled set of a
 
 **Live leaderboard: https://tiagosantos16.github.io/ScanArena/**
 
-Early work in progress.
+## Results
+
+On [MalSkillBench](https://github.com/lxyeternal/MalSkillBench), 3,434 malicious and 3,914 safe skills, December 2026:
+
+| # | scanner | malware caught | safe skills blocked | F1 |
+|---|---|---|---|---|
+| 1 | Cisco skill-scanner | 47% | 9% | 0.60 |
+| 2 | cc-audit | 55% | 29% | 0.58 |
+| 3 | Regex baseline | 46% | 18% | 0.55 |
+| 4 | NVIDIA SkillSpector | 36% | 10% | 0.49 |
+| 5 | GuardDog | 25% | 2% | 0.39 |
+| 6 | SkillShield | 24% | 8% | 0.35 |
+| 7 | Semgrep | 22% | 3% | 0.34 |
+| 8 | SkillHawk | 22% | 13% | 0.32 |
+| 9 | Bandit | 17% | 1% | 0.29 |
+| 10 | Razin | 1% | 0% | 0.02 |
+
+No scanner catches more than about half the malware without blocking lots of safe skills. General code tools (Semgrep, Bandit, GuardDog) rarely raise false alarms but miss attacks written as instructions. The [leaderboard](https://tiagosantos16.github.io/ScanArena/) has recall per attack type and every skill's verdict.
+
+Have a scanner? See [Bring your own scanner](docs/bring-your-own-scanner.md).
 
 ## Quick start
 

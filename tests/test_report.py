@@ -93,3 +93,8 @@ def test_report_command_writes_site(results_file, tmp_path):
     result = CliRunner().invoke(app, ["report", str(results_file), "-o", str(output), "--no-open"])
     assert result.exit_code == 0
     assert output.read_text(encoding="utf-8").startswith("<!DOCTYPE html>")
+
+
+def test_markdown_standings(results_file):
+    out = CliRunner().invoke(app, ["report", str(results_file), "--markdown"]).output
+    assert out.splitlines()[0].startswith("| # | scanner |") and "| 1 | Regex baseline |" in out

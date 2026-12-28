@@ -147,3 +147,12 @@ def render(runs: list[dict]) -> str:
         updated=datetime.now().strftime("%d %b %Y"),
         repo_url=REPO_URL,
     )
+
+
+def leaderboard(runs: list[dict]) -> str:
+    """The standings as a Markdown table, for the README."""
+    lines = ["| # | scanner | malware caught | safe skills blocked | F1 |", "|---|---|---|---|---|"]
+    for i, run in enumerate(runs, 1):
+        m = run["metrics"]
+        lines.append(f"| {i} | {run.get('title') or run['scanner']} | {m['recall']:.0%} | {m['fpr']:.0%} | {m['f1']:.2f} |")
+    return "\n".join(lines)

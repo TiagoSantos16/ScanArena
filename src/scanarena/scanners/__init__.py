@@ -1,3 +1,7 @@
+import importlib
+import importlib.util
+from pathlib import Path
+
 from scanarena.scanners.bandit import BanditScanner
 from scanarena.scanners.base import Finding, Scanner, Verdict
 from scanarena.scanners.ccaudit import CcAuditScanner
@@ -28,9 +32,22 @@ SCANNERS: dict[str, type] = {
 
 
 def get_scanner(name: str) -> Scanner:
-    if name not in SCANNERS:
+    """A built-in scanner by name, or your own as module:Class or path/to/file.py:Class."""
+    if name in SCANNERS:
+        return SCANNERS[name]()
+    if ":" not in name:
         raise KeyError(f"unknown scanner '{name}', available: {', '.join(SCANNERS)}")
-    return SCANNERS[name]()
+    target, _, cls = name.rpartition(":")
+    try:
+        if target.endswith(".py"):
+            spec = importlib.util.spec_from_file_location(Path(target).stem, target)
+            module = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(module)
+        else:
+            module = importlib.import_module(target)
+        return getattr(module, cls)()
+    except (ImportError, OSError, AttributeError) as e:
+        raise KeyError(f"can't load scanner '{name}': {e}")
 
 
 __all__ = ["Finding", "Scanner", "Verdict", "SCANNERS", "get_scanner"]

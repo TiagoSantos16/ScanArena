@@ -7,7 +7,7 @@ from pathlib import Path
 import typer
 
 from scanarena.dataset import load_dataset
-from scanarena.report import load_results, render
+from scanarena.report import leaderboard, load_results, render
 from scanarena.runner import RunResult, run
 from scanarena.scanners import SCANNERS, get_scanner
 from scanarena.sources import SOURCES
@@ -75,12 +75,16 @@ def report(
     paths: list[Path] = typer.Argument(..., exists=True, help="Result JSON files or folders containing them"),
     output: Path = typer.Option(Path("report.html"), "--output", "-o"),
     open_browser: bool = typer.Option(True, "--open/--no-open", help="Open the report in the browser"),
+    markdown: bool = typer.Option(False, "--markdown", help="Print the standings as a Markdown table instead"),
 ) -> None:
     """Build an HTML report from one or more run results."""
     try:
         runs = load_results(paths)
     except ValueError as e:
         raise typer.BadParameter(str(e))
+    if markdown:
+        typer.echo(leaderboard(runs))
+        return
 
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(render(runs), encoding="utf-8")
