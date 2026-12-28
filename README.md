@@ -65,6 +65,9 @@ Each entry under `benign/` or `malicious/` is one sample. An optional `categorie
 | `skillhawk`    | [SkillHawk](https://github.com/Berserk-hub150/skillhawk) | a finding is high or critical |
 | `razin`        | [Razin](https://github.com/theinfosecguy/razin), balanced profile | its overall severity is high |
 | `cc-audit`     | [cc-audit](https://github.com/ryo-ebata/cc-audit), default config | its check fails |
+| `semgrep`      | [Semgrep](https://github.com/semgrep/semgrep) with the [registry rules](https://github.com/semgrep/semgrep-rules) for Python, Bash, JS, TS and generic | a finding is ERROR |
+| `bandit`       | [Bandit](https://github.com/PyCQA/bandit), Python only | an issue is HIGH severity |
+| `guarddog`     | [GuardDog](https://github.com/DataDog/guarddog), PyPI rules | a high-severity rule matches |
 
 List them with `scanarena scanners`. External scanners run as separate tools, install them first:
 
@@ -74,6 +77,10 @@ uv tool install --python 3.13 skillspector
 uv tool install skillshield
 uv tool install razin
 npm install -g @cc-audit/cc-audit github:Berserk-hub150/skillhawk
+uv tool install semgrep bandit guarddog
+git clone https://github.com/semgrep/semgrep-rules  # or point SEMGREP_RULES at a clone
 ```
+
+Semgrep, Bandit and GuardDog are general code security tools. They run on the same skills so you can compare them with the skill scanners.
 
 Cisco and SkillSpector can also use an LLM judge, which needs an API key and is not part of the weekly run. CI pins the versions it installs, see `.github/workflows/pages.yml`.

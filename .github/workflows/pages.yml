@@ -31,8 +31,14 @@ jobs:
           uv tool install --python 3.13 skillspector==2.14.0
           uv tool install skillshield==1.5.0
           uv tool install razin==1.6.0
+          uv tool install semgrep==1.190.0
+          uv tool install bandit==1.9.4
+          uv tool install guarddog==3.2.0
+          git clone -q https://github.com/semgrep/semgrep-rules && git -C semgrep-rules checkout -q bcee624
           npm install -g @cc-audit/cc-audit@3.2.14 github:Berserk-hub150/skillhawk#54a8ff3
       - name: Run every scanner
+        env:
+          SEMGREP_RULES: semgrep-rules
         run: |
           for scanner in $(uv run scanarena scanners); do
             uv run scanarena run datasets/malskillbench -s "$scanner" -o "results/$scanner.json"

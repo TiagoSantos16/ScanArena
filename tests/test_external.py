@@ -1,3 +1,4 @@
+import json
 import sys
 from pathlib import Path
 
@@ -7,6 +8,8 @@ from scanarena.dataset import load_dataset
 from scanarena.scanners.base import Verdict
 from scanarena.scanners.cisco import CiscoScanner
 from scanarena.scanners.external import ExternalScanner
+from scanarena.scanners.guarddog import GuardDogScanner
+from scanarena.scanners.semgrep import SemgrepScanner
 from scanarena.scanners.skillhawk import SkillHawkScanner
 from scanarena.scanners.skillshield import SkillShieldScanner
 from scanarena.scanners.skillspector import SkillSpectorScanner
@@ -139,3 +142,29 @@ def test_tool_that_always_crashes_is_an_error():
 
     with pytest.raises(RuntimeError, match="crashed on 2 of 2"):
         Crashes().scan_all(load_dataset(DATA)[:2])
+
+
+def test_semgrep_groups_results_by_skill(tmp_path):
+    for name in ("0", "1"):
+        (tmp_path / "skills" / name).mkdir(parents=True)
+    results = [
+        {"path": str(tmp_path / "skills/0/scripts/run.py"), "check_id": "python.lang.security.exec-detected",
+         "start": {"line": 4}, "extra": {"severity": "ERROR"}},
+        {"path": str(tmp_path / "skills/1/SKILL.md"), "check_id": "generic.secrets.gitleaks.generic-api-key",
+         "start": {"line": 9}, "extra": {"severity": "WARNING"}},
+    ]
+    (tmp_path / "report.json").write_text(json.dumps({"results": results}))
+    scanner = SemgrepScanner()
+    verdicts = scanner.parse(scanner.load(tmp_path / "report.json"))
+    assert verdicts["0"].malicious and verdicts["0"].findings[0].file == "scripts/run.py"
+    assert not verdicts["1"].malicious
+
+
+def test_guarddog_blocks_on_high_rules_only():
+    report = {"results": {
+        "threat-network-reverse-shell": [{"location": "run.py:12"}],
+        "capability-network-outbound": [{"location": "run.py:3"}],
+        "threat-process-memory": {},
+    }}
+    (verdict,) = GuardDogScanner().parse(report).values()
+    assert verdict.malicious and [(f.rule, f.line) for f in verdict.findings] == [("threat-network-reverse-shell", 12)]
