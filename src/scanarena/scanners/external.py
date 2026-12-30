@@ -27,6 +27,7 @@ class ExternalScanner:
     install = ""
     batch_size = 200
     timeout = 300  # seconds per call
+    workers = os.cpu_count()
     report_on_stdout = False
     quiet_when_clean = False
 
@@ -46,7 +47,7 @@ class ExternalScanner:
         if not shutil.which(self.tool):
             raise RuntimeError(f"{self.tool} not found, install it with: {self.install}")
         batches = [samples[i : i + self.batch_size] for i in range(0, len(samples), self.batch_size)]
-        with ThreadPoolExecutor(os.cpu_count()) as pool:
+        with ThreadPoolExecutor(self.workers) as pool:
             verdicts = [v for batch in pool.map(self._scan_batch, batches) for v in batch]
         errors = sum(1 for v in verdicts if v.findings and v.findings[0].rule == "error")
         if errors > len(samples) / 2:

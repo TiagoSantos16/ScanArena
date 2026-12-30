@@ -6,3 +6,5 @@ dist/
 results/
 datasets/
 /report.html
+.env
+.cache/

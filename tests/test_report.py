@@ -6,7 +6,7 @@ from typer.testing import CliRunner
 
 from scanarena.cli import app
 from scanarena.dataset import load_dataset
-from scanarena.report import disguises, load_results, records, render, roman, trials
+from scanarena.report import disguises, load_results, records, render, roman, trials, with_ai
 from scanarena.runner import run
 from scanarena.scanners.regex import RegexScanner
 
@@ -112,3 +112,15 @@ def test_disguises_count_survivors_of_caught_skills():
     (row,) = table["rows"]
     assert table["plain"] == 3 and row["caught"] == 2
     assert row["cells"] == [{"kept": 1, "total": 2, "share": 0.5}]
+
+
+def test_with_ai_scores_everyone_on_the_ai_sample():
+    def run(scanner, predicted):
+        samples = [{"id": i, "label": i.split("/")[0], "predicted": p} for i, p in predicted.items()]
+        return {"scanner": scanner, "samples": samples}
+
+    rules = run("rules", {"malicious/a": "malicious", "malicious/b": "benign", "benign/c": "malicious", "benign/d": "benign"})
+    judge = run("judge", {"malicious/a": "malicious", "benign/c": "benign"})
+    table = with_ai([rules], [judge])
+    assert table["total"] == 2 and [r["title"] for r in table["rows"]] == ["judge", "rules"]
+    assert table["rows"][1]["fpr"] == 1.0 and table["rows"][1]["recall"] == 1.0

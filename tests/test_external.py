@@ -5,6 +5,7 @@ from pathlib import Path
 import pytest
 
 from scanarena.dataset import load_dataset
+from scanarena.scanners.aijudge import parse_answer
 from scanarena.scanners.base import Verdict
 from scanarena.scanners.cisco import CiscoScanner
 from scanarena.scanners.external import ExternalScanner
@@ -168,3 +169,10 @@ def test_guarddog_blocks_on_high_rules_only():
     }}
     (verdict,) = GuardDogScanner().parse(report).values()
     assert verdict.malicious and [(f.rule, f.line) for f in verdict.findings] == [("threat-network-reverse-shell", 12)]
+
+
+def test_ai_judge_finds_the_verdict_among_other_json():
+    reply = 'Sure.\n```json\n{"skill": {"name": "x"}}\n{"malicious": true, "reason": "steals keys", "file": "run.py"}\n```'
+    assert parse_answer(reply)["file"] == "run.py"
+    with pytest.raises(ValueError):
+        parse_answer('{"verdict": "bad"}')

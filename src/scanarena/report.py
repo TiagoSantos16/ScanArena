@@ -4,6 +4,8 @@ from pathlib import Path
 
 from jinja2 import Environment, PackageLoader, select_autoescape
 
+from scanarena.metrics import Metrics
+
 REPO_URL = "https://github.com/TiagoSantos16/ScanArena"
 PODIUM = 3  # the trials chart compares the top three
 
@@ -151,12 +153,28 @@ def disguises(runs: list[dict], disguised: list[dict]) -> dict:
     return {"names": names, "rows": rows, "plain": plain}
 
 
-def render(runs: list[dict], disguised: list[dict] | None = None) -> str:
+def with_ai(runs: list[dict], ai_runs: list[dict]) -> dict:
+    """AI-assisted runs and the rules-only runs, all scored on the skills the AI runs saw."""
+    ids = {s["id"] for s in ai_runs[0]["samples"]}
+    rows = []
+    for run, ai in [(r, True) for r in ai_runs] + [(r, False) for r in runs]:
+        metrics = Metrics()
+        for s in run["samples"]:
+            if s["id"] in ids:
+                metrics.add(s["label"] == "malicious", s["predicted"] == "malicious")
+        rows.append({"title": run.get("title") or run["scanner"], "mode": run.get("mode", ""), "ai": ai, **metrics.summary()})
+    rows.sort(key=lambda r: r["f1"], reverse=True)
+    malicious = sum(s["label"] == "malicious" for s in ai_runs[0]["samples"])
+    return {"rows": rows, "total": len(ids), "malicious": malicious}
+
+
+def render(runs: list[dict], disguised: list[dict] | None = None, ai_runs: list[dict] | None = None) -> str:
     samples = runs[0]["samples"]
     trial_rows = trials(runs[:PODIUM])
     return env.get_template("report.html").render(
         runs=runs,
         disguises=disguises(runs, disguised) if disguised else None,
+        ai=with_ai(runs, ai_runs) if ai_runs else None,
         podium=min(len(runs), PODIUM),
         trials=trial_rows,
         headline=headline(runs, trial_rows),

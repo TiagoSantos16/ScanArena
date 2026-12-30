@@ -31,3 +31,21 @@ class CiscoScanner(ExternalScanner):
             ]
             verdicts[Path(skill["skill_path"]).name] = Verdict(skill["max_severity"] in BLOCKING, findings)
         return verdicts
+
+
+class CiscoAIScanner(CiscoScanner):
+    """Cisco skill-scanner with its LLM judge on top of the rules.
+
+    Configure the model with Cisco's own variables: SKILL_SCANNER_LLM_BASE_URL,
+    SKILL_SCANNER_LLM_API_KEY and SKILL_SCANNER_LLM_MODEL (any OpenAI-compatible API).
+    """
+
+    name = "cisco-ai"
+    mode = "with LLM judge"
+    offline = False
+    batch_size = 1
+    workers = 16
+    timeout = 900
+
+    def command(self, skills: Path, report: Path) -> list[str]:
+        return [*super().command(skills, report), "--use-llm", "--llm-provider", "openai-compatible"]

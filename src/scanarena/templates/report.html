@@ -73,6 +73,10 @@
   .score b { display: block; font-size: 26px; font-weight: 600; }
   .score span { font-size: 12px; color: var(--ink-2); }
 
+  /* ai */
+  .ai td span { display: block; color: var(--ink-2); font-size: 13px; }
+  .ai tr.judge td:first-child { border-left: 3px solid var(--accent); padding-left: 10px; }
+  .ai td:nth-child(n+2) { font-variant-numeric: tabular-nums; }
   /* disguises */
   .disguise td[style] { background: color-mix(in srgb, var(--hit) calc(var(--lost) * 0.6), transparent); font-variant-numeric: tabular-nums; }
   .disguise th:nth-child(n+3), .disguise td:nth-child(n+3) { padding-left: 12px; }
@@ -200,6 +204,26 @@
         {% endfor %}
       </div>
       {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if ai %}
+<section class="band" id="ai">
+  <div class="inner">
+    <h2>With an AI judge</h2>
+    <p class="lede">Scanners that ask a language model to read each skill, on a fixed sample of {{ "{:,}".format(ai.total) }} skills ({{ "{:,}".format(ai.malicious) }} malicious). The rules-only scanners are scored on the same skills, so the rows compare directly.</p>
+    <div class="scroll">
+      <table class="ai">
+        <thead><tr><th>Scanner</th><th>Malware caught</th><th>Safe skills blocked</th><th>Score (F1)</th></tr></thead>
+        <tbody>
+        {% for row in ai.rows %}
+          <tr{% if row.ai %} class="judge"{% endif %}><td>{{ row.title }}<span>{{ row.mode }}</span></td>
+          <td>{{ (row.recall * 100)|round|int }}%</td><td>{{ (row.fpr * 100)|round|int }}%</td><td>{{ "%.2f"|format(row.f1) }}</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
     </div>
   </div>
 </section>

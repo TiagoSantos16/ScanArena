@@ -7,7 +7,7 @@ from pathlib import Path
 import typer
 
 from scanarena import evasion
-from scanarena.dataset import load_dataset
+from scanarena.dataset import load_dataset, sample_dataset
 from scanarena.report import leaderboard, load_results, render
 from scanarena.runner import RunResult, run
 from scanarena.scanners import SCANNERS, get_scanner
@@ -17,10 +17,13 @@ app = typer.Typer(no_args_is_help=True, add_completion=False)
 
 
 @app.command()
-def scanners() -> None:
+def scanners(
+    offline: bool = typer.Option(False, "--offline", help="Only scanners that need no API key"),
+) -> None:
     """List available scanners."""
-    for name in SCANNERS:
-        typer.echo(name)
+    for name, scanner in SCANNERS.items():
+        if not offline or getattr(scanner, "offline", True):
+            typer.echo(name)
 
 
 @app.command("run")
@@ -72,6 +75,18 @@ def fetch(
 
 
 @app.command()
+def subset(
+    dataset: Path = typer.Argument(..., exists=True, file_okay=False),
+    dest: Path = typer.Argument(..., help="Folder for the subset, replaced if it exists"),
+    size: int = typer.Option(1000, "--size", "-n", help="Total samples, half malicious and half benign"),
+    seed: int = typer.Option(1, "--seed"),
+) -> None:
+    """Copy a balanced random sample of a dataset, for scanners too slow or costly to run on all of it."""
+    count = sample_dataset(dataset, dest, size, seed)
+    typer.echo(f"{count} samples ready in {dest}")
+
+
+@app.command()
 def disguise(
     dataset: Path = typer.Argument(..., exists=True, file_okay=False, help="Dataset to take malicious skills from"),
     dest: Path = typer.Argument(..., help="Folder for the disguised dataset, replaced if it exists"),
@@ -90,11 +105,13 @@ def report(
     open_browser: bool = typer.Option(True, "--open/--no-open", help="Open the report in the browser"),
     markdown: bool = typer.Option(False, "--markdown", help="Print the standings as a Markdown table instead"),
     disguised: Path | None = typer.Option(None, "--disguises", exists=True, help="Results on a disguised dataset"),
+    ai: Path | None = typer.Option(None, "--ai", exists=True, help="Results of AI-assisted scanners on a subset"),
 ) -> None:
     """Build an HTML report from one or more run results."""
     try:
         runs = load_results(paths)
         disguised_runs = load_results([disguised]) if disguised else None
+        ai_runs = load_results([ai]) if ai else None
     except ValueError as e:
         raise typer.BadParameter(str(e))
     if markdown:
@@ -102,7 +119,7 @@ def report(
         return
 
     output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(render(runs, disguised_runs), encoding="utf-8")
+    output.write_text(render(runs, disguised_runs, ai_runs), encoding="utf-8")
     typer.echo(f"report written to {output}")
     if open_browser:
         webbrowser.open(output.resolve().as_uri())

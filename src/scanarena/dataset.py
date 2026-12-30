@@ -1,4 +1,6 @@
 import json
+import random
+import shutil
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -40,3 +42,22 @@ def load_dataset(root: Path) -> list[Sample]:
     if not samples:
         raise ValueError(f"no samples found in {root}")
     return samples
+
+
+def sample_dataset(root: Path, dest: Path, size: int, seed: int = 1) -> int:
+    """Copy size samples from root into dest, half of each label, with their categories."""
+    samples = load_dataset(root)
+    rng = random.Random(seed)
+    picked = [s for label in LABELS for s in rng.sample([s for s in samples if s.label == label], size // 2)]
+    if dest.exists():
+        shutil.rmtree(dest)
+    for s in picked:
+        target = dest / s.id
+        if s.path.is_dir():
+            shutil.copytree(s.path, target)
+        else:
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(s.path, target)
+    categories = {s.id: s.category for s in picked if s.category}
+    (dest / "categories.json").write_text(json.dumps(categories, indent=1))
+    return len(picked)

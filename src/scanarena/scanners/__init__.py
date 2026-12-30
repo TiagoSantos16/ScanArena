@@ -2,10 +2,11 @@ import importlib
 import importlib.util
 from pathlib import Path
 
+from scanarena.scanners.aijudge import AIJudgeScanner
 from scanarena.scanners.bandit import BanditScanner
 from scanarena.scanners.base import Finding, Scanner, Verdict
 from scanarena.scanners.ccaudit import CcAuditScanner
-from scanarena.scanners.cisco import CiscoScanner
+from scanarena.scanners.cisco import CiscoAIScanner, CiscoScanner
 from scanarena.scanners.guarddog import GuardDogScanner
 from scanarena.scanners.razin import RazinScanner
 from scanarena.scanners.regex import RegexScanner
@@ -27,6 +28,8 @@ SCANNERS: dict[str, type] = {
         SemgrepScanner,
         BanditScanner,
         GuardDogScanner,
+        CiscoAIScanner,
+        AIJudgeScanner,
     )
 }
 

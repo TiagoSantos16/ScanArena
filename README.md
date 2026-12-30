@@ -21,9 +21,32 @@ On [MalSkillBench](https://github.com/lxyeternal/MalSkillBench), 3,434 malicious
 | 9 | Bandit | 17% | 1% | 0.29 |
 | 10 | Razin | 1% | 0% | 0.02 |
 
-No scanner catches more than about half the malware without blocking lots of safe skills. General code tools (Semgrep, Bandit, GuardDog) rarely raise false alarms but miss attacks written as instructions. The [leaderboard](https://tiagosantos16.github.io/ScanArena/) has recall per attack type and every skill's verdict.
+No rules-only scanner catches more than about half the malware without blocking lots of safe skills. With an AI judge, about 80% gets caught (see below). General code tools (Semgrep, Bandit, GuardDog) rarely raise false alarms but miss attacks written as instructions. The [leaderboard](https://tiagosantos16.github.io/ScanArena/) has recall per attack type and every skill's verdict.
 
 Have a scanner? See [Bring your own scanner](docs/bring-your-own-scanner.md).
+
+## With an AI judge
+
+Cisco's skill-scanner can ask a language model for a second opinion, and ScanArena has its own judge that asks a model for a verdict on each skill. Both ran on a fixed sample of 1,000 skills (500 malicious) with a free model (`nvidia/nemotron-3.5-super-vl` on OpenRouter):
+
+| scanner | malware caught | safe skills blocked | F1 |
+|---|---|---|---|
+| ScanArena AI judge | 79% | 0% | 0.89 |
+| Cisco skill-scanner with LLM judge | 81% | 9% | 0.85 |
+| Cisco skill-scanner, rules only (same 1,000 skills) | 49% | 8% | 0.62 |
+
+The answers are saved in `published/ai/`, so the weekly build shows them without an API key. To run them yourself:
+
+```sh
+uv run scanarena subset datasets/malskillbench datasets/sample --size 1000
+export OPENROUTER_API_KEY=...            # or SCANARENA_LLM_URL / SCANARENA_LLM_KEY for another OpenAI-compatible API
+uv run scanarena run datasets/sample -s ai-judge -o published/ai/ai-judge.json
+uv run scanarena report results --ai published/ai
+```
+
+`ai-judge` caches every answer in `.cache/ai-judge`, so a run cut short by a rate limit picks up where it stopped. `cisco-ai` reads Cisco's own `SKILL_SCANNER_LLM_*` variables. SkillSpector's LLM mode is not included: it makes about 13 model calls per skill.
+
+Keep the limits in mind. An AI judge reads the skill, so a malicious skill can try to talk it into a safe verdict, which a rule can't fall for. The numbers come from a 1,000-skill sample, and 0 false alarms on 500 safe skills may not hold for messier real-world skills.
 
 ## Quick start
 
