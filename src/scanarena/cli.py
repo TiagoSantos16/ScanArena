@@ -6,6 +6,7 @@ from pathlib import Path
 
 import typer
 
+from scanarena import evasion
 from scanarena.dataset import load_dataset
 from scanarena.report import leaderboard, load_results, render
 from scanarena.runner import RunResult, run
@@ -71,15 +72,29 @@ def fetch(
 
 
 @app.command()
+def disguise(
+    dataset: Path = typer.Argument(..., exists=True, file_okay=False, help="Dataset to take malicious skills from"),
+    dest: Path = typer.Argument(..., help="Folder for the disguised dataset, replaced if it exists"),
+    size: int = typer.Option(500, "--size", "-n", help="How many malicious skills to disguise"),
+    seed: int = typer.Option(1, "--seed"),
+) -> None:
+    """Build disguised copies of malicious skills, to test scanners against evasion."""
+    count = evasion.build(dataset, dest, size, seed)
+    typer.echo(f"{count} samples ready in {dest}, disguises: {', '.join(evasion.DISGUISES)}")
+
+
+@app.command()
 def report(
     paths: list[Path] = typer.Argument(..., exists=True, help="Result JSON files or folders containing them"),
     output: Path = typer.Option(Path("report.html"), "--output", "-o"),
     open_browser: bool = typer.Option(True, "--open/--no-open", help="Open the report in the browser"),
     markdown: bool = typer.Option(False, "--markdown", help="Print the standings as a Markdown table instead"),
+    disguised: Path | None = typer.Option(None, "--disguises", exists=True, help="Results on a disguised dataset"),
 ) -> None:
     """Build an HTML report from one or more run results."""
     try:
         runs = load_results(paths)
+        disguised_runs = load_results([disguised]) if disguised else None
     except ValueError as e:
         raise typer.BadParameter(str(e))
     if markdown:
@@ -87,7 +102,7 @@ def report(
         return
 
     output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(render(runs), encoding="utf-8")
+    output.write_text(render(runs, disguised_runs), encoding="utf-8")
     typer.echo(f"report written to {output}")
     if open_browser:
         webbrowser.open(output.resolve().as_uri())
@@ -119,8 +134,9 @@ def _print_categories(result: RunResult) -> None:
             caught[r.sample.category or "uncategorized"][1] += 1
 
     typer.echo("\nrecall by category:")
+    width = max(map(len, caught), default=0) + 2
     for category, (hits, total) in sorted(caught.items(), key=lambda kv: _natural_key(kv[0])):
-        typer.echo(f"  {category:<14}{hits / total:.3f}  ({hits}/{total})")
+        typer.echo(f"  {category:<{width}}{hits / total:.3f}  ({hits}/{total})")
 
 
 def _natural_key(text: str) -> list:

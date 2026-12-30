@@ -132,11 +132,31 @@ def headline(runs: list[dict], trial_rows: dict[str, list[dict]]) -> dict:
     }
 
 
-def render(runs: list[dict]) -> str:
+def disguises(runs: list[dict], disguised: list[dict]) -> dict:
+    """Of the plain skills each scanner caught, the share it still catches in each disguise."""
+    by_scanner = {r["scanner"]: r for r in disguised}
+    names = sorted({s["category"].split("/")[1] for r in disguised for s in r["samples"]} - {"none"})
+    rows = []
+    for run in runs:
+        if run["scanner"] not in by_scanner:
+            continue
+        verdicts = {s["id"]: s["predicted"] == "malicious" for s in by_scanner[run["scanner"]]["samples"]}
+        caught = [i for i in verdicts if "~" not in i and verdicts[i]]
+        cells = []
+        for name in names:
+            pairs = [verdicts[f"{i}~{name}"] for i in caught if f"{i}~{name}" in verdicts]
+            cells.append({"kept": sum(pairs), "total": len(pairs), "share": sum(pairs) / len(pairs) if pairs else None})
+        rows.append({"title": run.get("title") or run["scanner"], "caught": len(caught), "cells": cells})
+    plain = sum("~" not in s["id"] for s in disguised[0]["samples"]) if disguised else 0
+    return {"names": names, "rows": rows, "plain": plain}
+
+
+def render(runs: list[dict], disguised: list[dict] | None = None) -> str:
     samples = runs[0]["samples"]
     trial_rows = trials(runs[:PODIUM])
     return env.get_template("report.html").render(
         runs=runs,
+        disguises=disguises(runs, disguised) if disguised else None,
         podium=min(len(runs), PODIUM),
         trials=trial_rows,
         headline=headline(runs, trial_rows),

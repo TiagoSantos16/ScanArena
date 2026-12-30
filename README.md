@@ -45,6 +45,24 @@ The report opens in your browser with the standings, recall per attack type and 
 
 The same page is rebuilt by CI on every push to `main` and weekly, and published to GitHub Pages.
 
+## Disguises
+
+A scanner that only matches known strings is easy to dodge. `disguise` takes a sample of malicious skills and makes copies that do the same thing but look different:
+
+- `encode` base64-encodes scripts and shell blocks, which decode themselves when run
+- `homoglyph` swaps Latin letters in the instructions for Cyrillic lookalikes
+- `zero-width` hides an invisible space inside every word of the instructions
+
+Commands, paths, URLs and front matter are left alone, so the skill still works.
+
+```sh
+uv run scanarena disguise datasets/malskillbench datasets/disguised
+uv run scanarena run datasets/disguised -s regex -o results/disguises/regex.json
+uv run scanarena report results --disguises results/disguises
+```
+
+With `--disguises`, the report adds a table with the share of each scanner's catches that it still flags in disguise.
+
 ## Datasets
 
 Download a public dataset and run on it:

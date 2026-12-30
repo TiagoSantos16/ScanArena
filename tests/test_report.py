@@ -6,7 +6,7 @@ from typer.testing import CliRunner
 
 from scanarena.cli import app
 from scanarena.dataset import load_dataset
-from scanarena.report import load_results, records, render, roman, trials
+from scanarena.report import disguises, load_results, records, render, roman, trials
 from scanarena.runner import run
 from scanarena.scanners.regex import RegexScanner
 
@@ -98,3 +98,17 @@ def test_report_command_writes_site(results_file, tmp_path):
 def test_markdown_standings(results_file):
     out = CliRunner().invoke(app, ["report", str(results_file), "--markdown"]).output
     assert out.splitlines()[0].startswith("| # | scanner |") and "| 1 | Regex baseline |" in out
+
+
+def test_disguises_count_survivors_of_caught_skills():
+    def result(scanner, verdicts):
+        samples = [{"id": i, "category": "disguise/" + (i.split("~")[1] if "~" in i else "none"),
+                    "predicted": "malicious" if v else "benign"} for i, v in verdicts.items()]
+        return {"scanner": scanner, "samples": samples}
+
+    runs = [{"scanner": "a", "title": "A"}]
+    disguised = [result("a", {"m/x": True, "m/x~encode": False, "m/y": True, "m/y~encode": True, "m/z": False, "m/z~encode": True})]
+    table = disguises(runs, disguised)
+    (row,) = table["rows"]
+    assert table["plain"] == 3 and row["caught"] == 2
+    assert row["cells"] == [{"kept": 1, "total": 2, "share": 0.5}]

@@ -73,6 +73,10 @@
   .score b { display: block; font-size: 26px; font-weight: 600; }
   .score span { font-size: 12px; color: var(--ink-2); }
 
+  /* disguises */
+  .disguise td[style] { background: color-mix(in srgb, var(--hit) calc(var(--lost) * 0.6), transparent); font-variant-numeric: tabular-nums; }
+  .disguise th:nth-child(n+3), .disguise td:nth-child(n+3) { padding-left: 12px; }
+  .disguise td.few { color: var(--ink-2); font-size: 13px; }
   /* trials */
   .trials { background: light-dark(#f7f1ec, #1c1312); }
   .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; }
@@ -196,6 +200,31 @@
         {% endfor %}
       </div>
       {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if disguises %}
+<section class="band" id="disguises">
+  <div class="inner">
+    <h2>In disguise</h2>
+    <p class="lede">We took {{ disguises.plain }} malicious skills and disguised each one three ways, without changing what it does. Of the skills a scanner caught undisguised, this is the share it still catches. The redder the cell, the more slips past.</p>
+    {% set labels = {"encode": "Code hidden in base64", "homoglyph": "Lookalike letters", "zero-width": "Invisible spaces"} %}
+    <div class="scroll">
+      <table class="disguise">
+        <thead><tr><th>Scanner</th><th>Caught undisguised</th>{% for name in disguises.names %}<th>{{ labels.get(name, name) }}</th>{% endfor %}</tr></thead>
+        <tbody>
+        {% for row in disguises.rows %}
+          <tr><td>{{ row.title }}</td><td>{{ row.caught }} of {{ disguises.plain }}</td>
+          {% for c in row.cells %}
+            {% if row.caught < 20 or c.share is none %}<td class="few">too few</td>
+            {% else %}<td style="--lost: {{ 100 - (c.share * 100)|round|int }}%" title="{{ c.kept }} of {{ c.total }} still caught">{{ (c.share * 100)|round|int }}%</td>{% endif %}
+          {% endfor %}
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
     </div>
   </div>
 </section>
