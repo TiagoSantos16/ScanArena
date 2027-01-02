@@ -45,7 +45,7 @@ jobs:
             uv run scanarena run datasets/malskillbench -s "$scanner" -o "results/$scanner.json"
             uv run scanarena run datasets/disguised -s "$scanner" -o "results/disguises/$scanner.json"
           done
-      - run: uv run scanarena report results --disguises results/disguises --ai published/ai -o site/index.html --no-open
+      - run: uv run scanarena report results --disguises results/disguises --ai published/ai --ai-disguises published/ai-disguises -o site/index.html --no-open
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site

@@ -110,7 +110,7 @@ def test_disguises_count_survivors_of_caught_skills():
     disguised = [result("a", {"m/x": True, "m/x~encode": False, "m/y": True, "m/y~encode": True, "m/z": False, "m/z~encode": True})]
     table = disguises(runs, disguised)
     (row,) = table["rows"]
-    assert table["plain"] == 3 and row["caught"] == 2
+    assert table["plain"] == 3 and row["caught"] == 2 and not row["ai"]
     assert row["cells"] == [{"kept": 1, "total": 2, "share": 0.5}]
 
 

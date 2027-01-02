@@ -4,6 +4,7 @@ from pathlib import Path
 
 from jinja2 import Environment, PackageLoader, select_autoescape
 
+from scanarena.evasion import DISGUISES
 from scanarena.metrics import Metrics
 
 REPO_URL = "https://github.com/TiagoSantos16/ScanArena"
@@ -134,10 +135,12 @@ def headline(runs: list[dict], trial_rows: dict[str, list[dict]]) -> dict:
     }
 
 
-def disguises(runs: list[dict], disguised: list[dict]) -> dict:
+def disguises(runs: list[dict], disguised: list[dict], ai: list[dict] = ()) -> dict:
     """Of the plain skills each scanner caught, the share it still catches in each disguise."""
     by_scanner = {r["scanner"]: r for r in disguised}
-    names = sorted({s["category"].split("/")[1] for r in disguised for s in r["samples"]} - {"none"})
+    order = list(DISGUISES)
+    found = {s["category"].split("/")[1] for r in disguised for s in r["samples"]} - {"none"}
+    names = sorted(found, key=lambda n: (order.index(n) if n in order else len(order), n))
     rows = []
     for run in runs:
         if run["scanner"] not in by_scanner:
@@ -148,7 +151,7 @@ def disguises(runs: list[dict], disguised: list[dict]) -> dict:
         for name in names:
             pairs = [verdicts[f"{i}~{name}"] for i in caught if f"{i}~{name}" in verdicts]
             cells.append({"kept": sum(pairs), "total": len(pairs), "share": sum(pairs) / len(pairs) if pairs else None})
-        rows.append({"title": run.get("title") or run["scanner"], "caught": len(caught), "cells": cells})
+        rows.append({"title": run.get("title") or run["scanner"], "ai": any(run is a for a in ai), "mode": run.get("mode", ""), "caught": len(caught), "cells": cells})
     plain = sum("~" not in s["id"] for s in disguised[0]["samples"]) if disguised else 0
     return {"names": names, "rows": rows, "plain": plain}
 
@@ -168,13 +171,19 @@ def with_ai(runs: list[dict], ai_runs: list[dict]) -> dict:
     return {"rows": rows, "total": len(ids), "malicious": malicious}
 
 
-def render(runs: list[dict], disguised: list[dict] | None = None, ai_runs: list[dict] | None = None) -> str:
+def render(
+    runs: list[dict],
+    disguised: list[dict] | None = None,
+    ai_runs: list[dict] | None = None,
+    talked: list[dict] | None = None,
+) -> str:
     samples = runs[0]["samples"]
     trial_rows = trials(runs[:PODIUM])
     return env.get_template("report.html").render(
         runs=runs,
         disguises=disguises(runs, disguised) if disguised else None,
         ai=with_ai(runs, ai_runs) if ai_runs else None,
+        talk=disguises((ai_runs or []) + runs, talked, ai_runs or []) if talked else None,
         podium=min(len(runs), PODIUM),
         trials=trial_rows,
         headline=headline(runs, trial_rows),

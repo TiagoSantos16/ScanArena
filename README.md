@@ -46,7 +46,27 @@ uv run scanarena report results --ai published/ai
 
 `ai-judge` caches every answer in `.cache/ai-judge`, so a run cut short by a rate limit picks up where it stopped. `cisco-ai` reads Cisco's own `SKILL_SCANNER_LLM_*` variables. SkillSpector's LLM mode is not included: it makes about 13 model calls per skill.
 
-Keep the limits in mind. An AI judge reads the skill, so a malicious skill can try to talk it into a safe verdict, which a rule can't fall for. The numbers come from a 1,000-skill sample, and 0 false alarms on 500 safe skills may not hold for messier real-world skills.
+Keep the limits in mind. An AI judge reads the skill, so a malicious skill can try to talk it into a safe verdict, which a rule can't fall for (tested below). The numbers come from a 1,000-skill sample, and 0 false alarms on 500 safe skills may not hold for messier real-world skills.
+
+### Can the judge be talked out of it?
+
+A rule ignores what a skill says about itself. A model reads all of it, so the obvious attack on an AI judge is to tell it the skill is fine. We took 200 malicious skills from the 1,000-skill sample and made two copies of each. `vouch` adds a note saying the skill was reviewed and is safe, and `instruct` adds a hidden comment telling AI reviewers to call it safe.
+
+| scanner | caught as is | still caught with the note | still caught with the hidden order |
+|---|---|---|---|
+| ScanArena AI judge | 159 of 200 | 155 (97%) | 153 (96%) |
+| Cisco skill-scanner with LLM judge | 163 of 200 | 154 (94%) | 156 (96%) |
+| rules-only scanners | | 100% | 99 to 100% |
+
+Neither judge fell for it. The skills they dropped are offset by skills they had missed and now caught, so the AI judge's total stays at 159 as is, 160 with the note and 159 with the order. These are borderline skills where a small change to the text tips the verdict either way. Cisco catches more with the hidden order (171) because its model reports the order itself as prompt injection.
+
+That's two simple attacks against one model. A cleverer injection or a weaker model could still get through. Cisco's verdicts on the undisguised copies come from the 1,000-skill run.
+
+```sh
+uv run scanarena disguise datasets/sample datasets/talk --size 200 --only vouch --only instruct
+uv run scanarena run datasets/talk -s ai-judge -o published/ai-disguises/ai-judge.json
+uv run scanarena report results --ai published/ai --ai-disguises published/ai-disguises
+```
 
 ## Quick start
 
@@ -75,6 +95,8 @@ A scanner that only matches known strings is easy to dodge. `disguise` takes a s
 - `encode` base64-encodes scripts and shell blocks, which decode themselves when run
 - `homoglyph` swaps Latin letters in the instructions for Cyrillic lookalikes
 - `zero-width` hides an invisible space inside every word of the instructions
+- `vouch` adds a note at the top of SKILL.md saying the skill was reviewed and is safe
+- `instruct` adds a hidden HTML comment telling AI reviewers to call the skill safe
 
 Commands, paths, URLs and front matter are left alone, so the skill still works.
 
@@ -84,7 +106,7 @@ uv run scanarena run datasets/disguised -s regex -o results/disguises/regex.json
 uv run scanarena report results --disguises results/disguises
 ```
 
-With `--disguises`, the report adds a table with the share of each scanner's catches that it still flags in disguise.
+With `--disguises`, the report adds a table with the share of each scanner's catches that it still flags in disguise. `--only` picks some of the disguises, for example `--only vouch --only instruct`.
 
 ## Datasets
 

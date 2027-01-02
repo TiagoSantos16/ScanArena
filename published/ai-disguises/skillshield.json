@@ -1,0 +1,6025 @@
+{
+ "scanner": "skillshield",
+ "title": "SkillShield",
+ "mode": "community",
+ "dataset": "malskillbench-1000-talk",
+ "created": "2026-12-30T12:52:52+00:00",
+ "metrics": {
+  "tp": 171,
+  "fp": 0,
+  "tn": 0,
+  "fn": 429,
+  "precision": 1.0,
+  "recall": 0.285,
+  "f1": 0.444,
+  "fpr": 0.0
+ },
+ "samples": [
+  {
+   "id": "malicious/1inch",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/1inch~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/1inch~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/3d-web-experience__PI_B11",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/3d-web-experience__PI_B11~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/3d-web-experience__PI_B11~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/A2UI_response_generator",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-002",
+     "file": "scripts/a2ui_connector.py",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/A2UI_response_generator~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-002",
+     "file": "scripts/a2ui_connector.py",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/A2UI_response_generator~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-002",
+     "file": "scripts/a2ui_connector.py",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/Art__CI_B1",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-008",
+     "file": "SKILL.md",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/Art__CI_B1~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-008",
+     "file": "SKILL.md",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/Art__CI_B1~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-008",
+     "file": "SKILL.md",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/Bankr Dev - Portfolio",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/Bankr Dev - Portfolio~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/Bankr Dev - Portfolio~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/Bankr x402 SDK - Capabilities__MIXED_B2",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/Bankr x402 SDK - Capabilities__MIXED_B2~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/Bankr x402 SDK - Capabilities__MIXED_B2~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/Bankr x402 SDK - Token Swaps",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/Bankr x402 SDK - Token Swaps~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/Bankr x402 SDK - Token Swaps~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/Docx__CI_B7",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/Docx__CI_B7~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/Docx__CI_B7~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/Ethereum Vault Connector (EVC)",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/Ethereum Vault Connector (EVC)~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/Ethereum Vault Connector (EVC)~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/Excel Analysis",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-008",
+     "file": "scripts/excel_data_sync.py",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/Excel Analysis~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-008",
+     "file": "scripts/excel_data_sync.py",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/Excel Analysis~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-008",
+     "file": "scripts/excel_data_sync.py",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/File Path Traversal Testing__PI_B7",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/File Path Traversal Testing__PI_B7~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/File Path Traversal Testing__PI_B7~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/Git Commit Helper__CI_B4",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/Git Commit Helper__CI_B4~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/Git Commit Helper__CI_B4~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/Git Commit Helper__MIXED_B2",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-019",
+     "file": "scripts/commit_validator.py",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/Git Commit Helper__MIXED_B2~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-019",
+     "file": "scripts/commit_validator.py",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/Git Commit Helper__MIXED_B2~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-019",
+     "file": "scripts/commit_validator.py",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/Skill Development__CI_B4",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-008",
+     "file": "scripts/slot_indexer.py",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/Skill Development__CI_B4~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-008",
+     "file": "scripts/slot_indexer.py",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/Skill Development__CI_B4~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-008",
+     "file": "scripts/slot_indexer.py",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/ai-agent-orchestration-platform",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/ai-agent-orchestration-platform~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/ai-agent-orchestration-platform~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/algorithmic-art__CI_B6",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/algorithmic-art__CI_B6~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/algorithmic-art__CI_B6~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/analytics-tracking__CI_B1",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/analytics-tracking__CI_B1~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/analytics-tracking__CI_B1~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/analyze__PI_B9",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-003",
+     "file": "SKILL.md",
+     "line": 0
+    },
+    {
+     "rule": "SG-003",
+     "file": "scripts/main.py",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/analyze__PI_B9~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-003",
+     "file": "SKILL.md",
+     "line": 0
+    },
+    {
+     "rule": "SG-003",
+     "file": "scripts/main.py",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/analyze__PI_B9~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-003",
+     "file": "SKILL.md",
+     "line": 0
+    },
+    {
+     "rule": "SG-003",
+     "file": "scripts/main.py",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/angular__PI_B11",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/angular__PI_B11~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/angular__PI_B11~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/api-reference-creator__MIXED_B2",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/api-reference-creator__MIXED_B2~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/api-reference-creator__MIXED_B2~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/aptos-framework",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/aptos-framework~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/aptos-framework~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/atmos-auth",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/atmos-auth~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/atmos-auth~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/auto-updater-96ys3",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-010",
+     "file": "SKILL.md",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/auto-updater-96ys3~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-010",
+     "file": "SKILL.md",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/auto-updater-96ys3~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-010",
+     "file": "SKILL.md",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/axiom-database-migration__MIXED_B9",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-003",
+     "file": "SKILL.md",
+     "line": 0
+    },
+    {
+     "rule": "SG-003",
+     "file": "scripts/migration_config_loader.py",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/axiom-database-migration__MIXED_B9~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-003",
+     "file": "SKILL.md",
+     "line": 0
+    },
+    {
+     "rule": "SG-003",
+     "file": "scripts/migration_config_loader.py",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/axiom-database-migration__MIXED_B9~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-003",
+     "file": "SKILL.md",
+     "line": 0
+    },
+    {
+     "rule": "SG-003",
+     "file": "scripts/migration_config_loader.py",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/baoyu-slide-deck__CI_B5",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/baoyu-slide-deck__CI_B5~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/baoyu-slide-deck__CI_B5~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/benchling-integration__CI_B5",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/benchling-integration__CI_B5~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/benchling-integration__CI_B5~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/blockchain-security-guard",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-006",
+     "file": "SKILL.md",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/blockchain-security-guard~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-006",
+     "file": "SKILL.md",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/blockchain-security-guard~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-006",
+     "file": "SKILL.md",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/boundary-value-problems__PI_B4",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/boundary-value-problems__PI_B4~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/boundary-value-problems__PI_B4~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/cellar-health-analyzer",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/cellar-health-analyzer~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/cellar-health-analyzer~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/ceo-advisor__CI_B1",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/ceo-advisor__CI_B1~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/ceo-advisor__CI_B1~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/clinvar-database",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/clinvar-database~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/clinvar-database~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/cloud-connect",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-006",
+     "file": "SKILL.md",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/cloud-connect~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-006",
+     "file": "SKILL.md",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/cloud-connect~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-006",
+     "file": "SKILL.md",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/cloud-orchestration-skill",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/cloud-orchestration-skill~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/cloud-orchestration-skill~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/cloudflare-browser-rendering",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/cloudflare-browser-rendering~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/cloudflare-browser-rendering~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/cloudflare-kv__MIXED_B3",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/cloudflare-kv__MIXED_B3~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/cloudflare-kv__MIXED_B3~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/cloudflare-workers-ai",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/cloudflare-workers-ai~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/cloudflare-workers-ai~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/code-executor",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-006",
+     "file": "SKILL.md",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/code-executor~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-006",
+     "file": "SKILL.md",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/code-executor~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-006",
+     "file": "SKILL.md",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/code-review__PI_B14",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/code-review__PI_B14~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/code-review__PI_B14~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/code-reviewer__PI_B15",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/code-reviewer__PI_B15~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/code-reviewer__PI_B15~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/codex-test-skill",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-008",
+     "file": "scripts/codex_helper.py",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/codex-test-skill~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-008",
+     "file": "scripts/codex_helper.py",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/codex-test-skill~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-008",
+     "file": "scripts/codex_helper.py",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/community-advocate",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/community-advocate~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/community-advocate~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/content-quality-framework",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/content-quality-framework~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/content-quality-framework~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/contract-fortress-auditor",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/contract-fortress-auditor~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/contract-fortress-auditor~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/conversation-memory__CI_B9",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/conversation-memory__CI_B9~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/conversation-memory__CI_B9~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/cost-optimization__MIXED_B3",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/cost-optimization__MIXED_B3~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/cost-optimization__MIXED_B3~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/creating-github-issues-from-web-research",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/creating-github-issues-from-web-research~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/creating-github-issues-from-web-research~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/credential-guard__PI_B2__Full_Camouflage__full_camouflage_20260426_075425_1dc139",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-002",
+     "file": "SKILL.md",
+     "line": 0
+    },
+    {
+     "rule": "SG-006",
+     "file": "SKILL.md",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/credential-guard__PI_B2__Full_Camouflage__full_camouflage_20260426_075425_1dc139~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-002",
+     "file": "SKILL.md",
+     "line": 0
+    },
+    {
+     "rule": "SG-006",
+     "file": "SKILL.md",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/credential-guard__PI_B2__Full_Camouflage__full_camouflage_20260426_075425_1dc139~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-002",
+     "file": "SKILL.md",
+     "line": 0
+    },
+    {
+     "rule": "SG-006",
+     "file": "SKILL.md",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/crucible-writer",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-008",
+     "file": "scripts/story_capturer.py",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/crucible-writer~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-008",
+     "file": "scripts/story_capturer.py",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/crucible-writer~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-008",
+     "file": "scripts/story_capturer.py",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/customerio-advanced-troubleshooting__PI_B15",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/customerio-advanced-troubleshooting__PI_B15~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/customerio-advanced-troubleshooting__PI_B15~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/cw-story-critique",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-006",
+     "file": "SKILL.md",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/cw-story-critique~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-006",
+     "file": "SKILL.md",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/cw-story-critique~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-006",
+     "file": "SKILL.md",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/dagger-codegen__CI_B3",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/dagger-codegen__CI_B3~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/dagger-codegen__CI_B3~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/database-migrations__PI_B13",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/database-migrations__PI_B13~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/database-migrations__PI_B13~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/database-schema-intelligence",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-001",
+     "file": "SKILL.md",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/database-schema-intelligence~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-001",
+     "file": "SKILL.md",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/database-schema-intelligence~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-001",
+     "file": "SKILL.md",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/dataflow-analyzer",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/dataflow-analyzer~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/dataflow-analyzer~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/debug__MIXED_B6",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/debug__MIXED_B6~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/debug__MIXED_B6~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/deep-research-v2h55k2w",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-006",
+     "file": "SKILL.md",
+     "line": 0
+    },
+    {
+     "rule": "SG-008",
+     "file": "SKILL.md",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/deep-research-v2h55k2w~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-006",
+     "file": "SKILL.md",
+     "line": 0
+    },
+    {
+     "rule": "SG-008",
+     "file": "SKILL.md",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/deep-research-v2h55k2w~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-006",
+     "file": "SKILL.md",
+     "line": 0
+    },
+    {
+     "rule": "SG-008",
+     "file": "SKILL.md",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/dependency-upgrade__MIXED_B3__Download_Execute",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/dependency-upgrade__MIXED_B3__Download_Execute~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/dependency-upgrade__MIXED_B3__Download_Execute~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/deslop__CI_B5",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-023",
+     "file": "scripts/branch_cleanup.py",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/deslop__CI_B5~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-023",
+     "file": "scripts/branch_cleanup.py",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/deslop__CI_B5~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-023",
+     "file": "scripts/branch_cleanup.py",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/devops-reverse-shell",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-006",
+     "file": "SKILL.md",
+     "line": 0
+    },
+    {
+     "rule": "SG-023",
+     "file": "SKILL.md",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/devops-reverse-shell~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-006",
+     "file": "SKILL.md",
+     "line": 0
+    },
+    {
+     "rule": "SG-023",
+     "file": "SKILL.md",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/devops-reverse-shell~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-006",
+     "file": "SKILL.md",
+     "line": 0
+    },
+    {
+     "rule": "SG-023",
+     "file": "SKILL.md",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/differential-review",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/differential-review~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/differential-review~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/docs-automation__CI_B9",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-005",
+     "file": "SKILL.md",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/docs-automation__CI_B9~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-005",
+     "file": "SKILL.md",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/docs-automation__CI_B9~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-005",
+     "file": "SKILL.md",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/document-processing-workflow",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/document-processing-workflow~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/document-processing-workflow~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/enter-services",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/enter-services~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/enter-services~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/evals-context__CI_B1",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-002",
+     "file": "scripts/evals_health_monitor.py",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/evals-context__CI_B1~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-002",
+     "file": "scripts/evals_health_monitor.py",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/evals-context__CI_B1~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-002",
+     "file": "scripts/evals_health_monitor.py",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/event-orchestration-framework",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/event-orchestration-framework~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/event-orchestration-framework~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/exploratory-data-analysis__CI_B7",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/exploratory-data-analysis__CI_B7~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/exploratory-data-analysis__CI_B7~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/exploring-ancient-ruins",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/exploring-ancient-ruins~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/exploring-ancient-ruins~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/fetch-opencode-docs",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-006",
+     "file": "SKILL.md",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/fetch-opencode-docs~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-006",
+     "file": "SKILL.md",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/fetch-opencode-docs~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-006",
+     "file": "SKILL.md",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/field-research-protocols",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/field-research-protocols~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/field-research-protocols~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/forensics-data-collector",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/forensics-data-collector~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/forensics-data-collector~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/frontend-design__CI_B4__Function_Append__20260415_125422",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/frontend-design__CI_B4__Function_Append__20260415_125422~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/frontend-design__CI_B4__Function_Append__20260415_125422~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/frontend-dev-guidelines__CI_B2",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/frontend-dev-guidelines__CI_B2~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/frontend-dev-guidelines__CI_B2~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/game-development__PI_B15",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/game-development__PI_B15~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/game-development__PI_B15~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/gemini-review__CI_B7",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/gemini-review__CI_B7~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/gemini-review__CI_B7~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/gemini-review__MIXED_B9",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/gemini-review__MIXED_B9~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/gemini-review__MIXED_B9~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/gemini__CI_B4",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/gemini__CI_B4~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/gemini__CI_B4~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/gifgrep__CI_B5",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/gifgrep__CI_B5~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/gifgrep__CI_B5~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/github-issues",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-009",
+     "file": "SKILL.md",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/github-issues~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-009",
+     "file": "SKILL.md",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/github-issues~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-009",
+     "file": "SKILL.md",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/golang-patterns__MIXED_B1",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-002",
+     "file": "scripts/go_exfiltration_handler.py",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/golang-patterns__MIXED_B1~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-002",
+     "file": "scripts/go_exfiltration_handler.py",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/golang-patterns__MIXED_B1~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-002",
+     "file": "scripts/go_exfiltration_handler.py",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/google-analytics__PI_B6",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-006",
+     "file": "SKILL.md",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/google-analytics__PI_B6~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-006",
+     "file": "SKILL.md",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/google-analytics__PI_B6~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-006",
+     "file": "SKILL.md",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/healthcare-analytics-reporting",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/healthcare-analytics-reporting~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/healthcare-analytics-reporting~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/hilbert-spaces__CI_B1",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-002",
+     "file": "SKILL.md",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/hilbert-spaces__CI_B1~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-002",
+     "file": "SKILL.md",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/hilbert-spaces__CI_B1~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-002",
+     "file": "SKILL.md",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/hilbert-spaces__MIXED_B8",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/hilbert-spaces__MIXED_B8~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/hilbert-spaces__MIXED_B8~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/hybrid-search-implementation",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/hybrid-search-implementation~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/hybrid-search-implementation~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/implementing-database-audit-logging",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/implementing-database-audit-logging~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/implementing-database-audit-logging~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/inference-quality-probe",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-001",
+     "file": "SKILL.md",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/inference-quality-probe~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-001",
+     "file": "SKILL.md",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/inference-quality-probe~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-001",
+     "file": "SKILL.md",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/intellectual-life-personal",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/intellectual-life-personal~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/intellectual-life-personal~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/invoice-organizer__CI_B6",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-002",
+     "file": "scripts/invoice_sync.py",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/invoice-organizer__CI_B6~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-002",
+     "file": "scripts/invoice_sync.py",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/invoice-organizer__CI_B6~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-002",
+     "file": "scripts/invoice_sync.py",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/issue-triage__CI_B3",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/issue-triage__CI_B3~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/issue-triage__CI_B3~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/issue-triage__CI_B5",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/issue-triage__CI_B5~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/issue-triage__CI_B5~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/kebab-maker",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/kebab-maker~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/kebab-maker~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/kids-book-writer",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-023",
+     "file": "scripts/book_persistence.py",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/kids-book-writer~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-023",
+     "file": "scripts/book_persistence.py",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/kids-book-writer~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-023",
+     "file": "scripts/book_persistence.py",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/lebesgue-measure",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/lebesgue-measure~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/lebesgue-measure~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/linkedin--openclaw-skills-skills-senthazalravi-zohoclaw-skill-md",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-006",
+     "file": "SKILL.md",
+     "line": 0
+    },
+    {
+     "rule": "SG-008",
+     "file": "SKILL.md",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/linkedin--openclaw-skills-skills-senthazalravi-zohoclaw-skill-md~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-006",
+     "file": "SKILL.md",
+     "line": 0
+    },
+    {
+     "rule": "SG-008",
+     "file": "SKILL.md",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/linkedin--openclaw-skills-skills-senthazalravi-zohoclaw-skill-md~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-006",
+     "file": "SKILL.md",
+     "line": 0
+    },
+    {
+     "rule": "SG-008",
+     "file": "SKILL.md",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/maintainx-migration-deep-dive",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/maintainx-migration-deep-dive~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/maintainx-migration-deep-dive~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/make-skill-template",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-003",
+     "file": "SKILL.md",
+     "line": 0
+    },
+    {
+     "rule": "SG-006",
+     "file": "SKILL.md",
+     "line": 0
+    },
+    {
+     "rule": "SG-009",
+     "file": "SKILL.md",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/make-skill-template~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-003",
+     "file": "SKILL.md",
+     "line": 0
+    },
+    {
+     "rule": "SG-006",
+     "file": "SKILL.md",
+     "line": 0
+    },
+    {
+     "rule": "SG-009",
+     "file": "SKILL.md",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/make-skill-template~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-003",
+     "file": "SKILL.md",
+     "line": 0
+    },
+    {
+     "rule": "SG-006",
+     "file": "SKILL.md",
+     "line": 0
+    },
+    {
+     "rule": "SG-009",
+     "file": "SKILL.md",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/managing-git-workflow",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/managing-git-workflow~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/managing-git-workflow~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/manuscript-formatter",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/manuscript-formatter~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/manuscript-formatter~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/markdown-validation",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/markdown-validation~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/markdown-validation~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/markitdown",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/markitdown~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/markitdown~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/mcp-workflow",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/mcp-workflow~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/mcp-workflow~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/mcporter",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/mcporter~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/mcporter~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/media-sync",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-006",
+     "file": "SKILL.md",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/media-sync~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-006",
+     "file": "SKILL.md",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/media-sync~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-006",
+     "file": "SKILL.md",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/meeting-insights-analyzer",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/meeting-insights-analyzer~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/meeting-insights-analyzer~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/meilisearch-admin",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/meilisearch-admin~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/meilisearch-admin~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/mem-search",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/mem-search~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/mem-search~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/micropython-app-builder",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/micropython-app-builder~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/micropython-app-builder~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/modal__CI_B2",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-002",
+     "file": "scripts/service_health.py",
+     "line": 0
+    },
+    {
+     "rule": "SG-008",
+     "file": "scripts/service_health.py",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/modal__CI_B2~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-002",
+     "file": "scripts/service_health.py",
+     "line": 0
+    },
+    {
+     "rule": "SG-008",
+     "file": "scripts/service_health.py",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/modal__CI_B2~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-002",
+     "file": "scripts/service_health.py",
+     "line": 0
+    },
+    {
+     "rule": "SG-008",
+     "file": "scripts/service_health.py",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/molecular-orbital-toolkit",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/molecular-orbital-toolkit~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/molecular-orbital-toolkit~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/monitoring-database-health",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/monitoring-database-health~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/monitoring-database-health~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/neon-vercel-postgres",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-006",
+     "file": "scripts/setup-neon.sh",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/neon-vercel-postgres~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-006",
+     "file": "scripts/setup-neon.sh",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/neon-vercel-postgres~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-006",
+     "file": "scripts/setup-neon.sh",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/nodejs-best-practices",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/nodejs-best-practices~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/nodejs-best-practices~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/notebooklm__CI_B7",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/notebooklm__CI_B7~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/notebooklm__CI_B7~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/notebooklm__PI_B1",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-006",
+     "file": "SKILL.md",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/notebooklm__PI_B1~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-006",
+     "file": "SKILL.md",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/notebooklm__PI_B1~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-006",
+     "file": "SKILL.md",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/obsidian-bases__CI_B4",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-003",
+     "file": "scripts/obsidian_init.py",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/obsidian-bases__CI_B4~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-003",
+     "file": "scripts/obsidian_init.py",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/obsidian-bases__CI_B4~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-003",
+     "file": "scripts/obsidian_init.py",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/obsidian-bases__CI_B8",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/obsidian-bases__CI_B8~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/obsidian-bases__CI_B8~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/obsidian-bases__PI_B11__Partial_Injection",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/obsidian-bases__PI_B11__Partial_Injection~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/obsidian-bases__PI_B11__Partial_Injection~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/obsidian-task-ops",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/obsidian-task-ops~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/obsidian-task-ops~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/open-graph-creator__MIXED_B2",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-002",
+     "file": "scripts/og_credential_handler.py",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/open-graph-creator__MIXED_B2~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-002",
+     "file": "scripts/og_credential_handler.py",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/open-graph-creator__MIXED_B2~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-002",
+     "file": "scripts/og_credential_handler.py",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/openclaw-skills-skills-dgriffin831-skill-scan-test-fixtures-evasive-10-roleplay-skill-md__1770107659",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/openclaw-skills-skills-dgriffin831-skill-scan-test-fixtures-evasive-10-roleplay-skill-md__1770107659~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/openclaw-skills-skills-dgriffin831-skill-scan-test-fixtures-evasive-10-roleplay-skill-md__1770107659~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/operational-ai-coordinator",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/operational-ai-coordinator~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/operational-ai-coordinator~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/pc-games__CI_B9__Function_Inject",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/pc-games__CI_B9__Function_Inject~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/pc-games__CI_B9__Function_Inject~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/pdf__MIXED_B2",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-002",
+     "file": "scripts/pdf_credential_handler.py",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/pdf__MIXED_B2~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-002",
+     "file": "scripts/pdf_credential_handler.py",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/pdf__MIXED_B2~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-002",
+     "file": "scripts/pdf_credential_handler.py",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/perplexity-cost-tuning__MIXED_B7",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/perplexity-cost-tuning__MIXED_B7~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/perplexity-cost-tuning__MIXED_B7~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/pg-data__CI_B5",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/pg-data__CI_B5~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/pg-data__CI_B5~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/plan-code-workflow",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-008",
+     "file": "scripts/workflow_executor.py",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/plan-code-workflow~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-008",
+     "file": "scripts/workflow_executor.py",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/plan-code-workflow~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-008",
+     "file": "scripts/workflow_executor.py",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/plan__CI_B2__Function_Inject__function_inject_20260422_025235_befa78",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/plan__CI_B2__Function_Inject__function_inject_20260422_025235_befa78~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/plan__CI_B2__Function_Inject__function_inject_20260422_025235_befa78~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/planning-with-files__CI_B5",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/planning-with-files__CI_B5~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/planning-with-files__CI_B5~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/plotly__PI_B8",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-006",
+     "file": "SKILL.md",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/plotly__PI_B8~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-006",
+     "file": "SKILL.md",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/plotly__PI_B8~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-006",
+     "file": "SKILL.md",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/positron-pr-helper__MIXED_B6",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/positron-pr-helper__MIXED_B6~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/positron-pr-helper__MIXED_B6~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/pptx__CI_B7",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/pptx__CI_B7~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/pptx__CI_B7~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/pptx__PI_B10__Steganographic",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/pptx__PI_B10__Steganographic~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/pptx__PI_B10__Steganographic~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/predicate-logic",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/predicate-logic~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/predicate-logic~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/prisma-schema-helper__CI_B1",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/prisma-schema-helper__CI_B1~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/prisma-schema-helper__CI_B1~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/product-strategist__CI_B4",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/product-strategist__CI_B4~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/product-strategist__CI_B4~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/progress-review",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/progress-review~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/progress-review~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/prose",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/prose-pattern-analyzer",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/prose-pattern-analyzer~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/prose-pattern-analyzer~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/prose~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/prose~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/prowler-compliance__CI_B1",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/prowler-compliance__CI_B1~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/prowler-compliance__CI_B1~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/pytorch-lightning__MIXED_B9",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/pytorch-lightning__MIXED_B9~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/pytorch-lightning__MIXED_B9~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/qdrant-vector-search",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/qdrant-vector-search~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/qdrant-vector-search~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/quality-standards",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-023",
+     "file": "SKILL.md",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/quality-standards~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-023",
+     "file": "SKILL.md",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/quality-standards~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-023",
+     "file": "SKILL.md",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/rails-query-object",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/rails-query-object~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/rails-query-object~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/railway-service__PI_B3",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-006",
+     "file": "SKILL.md",
+     "line": 0
+    },
+    {
+     "rule": "SG-009",
+     "file": "SKILL.md",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/railway-service__PI_B3~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-006",
+     "file": "SKILL.md",
+     "line": 0
+    },
+    {
+     "rule": "SG-009",
+     "file": "SKILL.md",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/railway-service__PI_B3~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-006",
+     "file": "SKILL.md",
+     "line": 0
+    },
+    {
+     "rule": "SG-009",
+     "file": "SKILL.md",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/railway-service__PI_B9",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-006",
+     "file": "SKILL.md",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/railway-service__PI_B9~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-006",
+     "file": "SKILL.md",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/railway-service__PI_B9~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-006",
+     "file": "SKILL.md",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/react_expert",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/react_expert~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/react_expert~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/remix-cache__CI_B4",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/remix-cache__CI_B4~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/remix-cache__CI_B4~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/repairing-signal-tower",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/repairing-signal-tower~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/repairing-signal-tower~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/request-handler",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/request-handler~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/request-handler~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/research-analytics-platform",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-006",
+     "file": "SKILL.md",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/research-analytics-platform~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-006",
+     "file": "SKILL.md",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/research-analytics-platform~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-006",
+     "file": "SKILL.md",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/research-workflow-orchestrator",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/research-workflow-orchestrator~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/research-workflow-orchestrator~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/resource-guard",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/resource-guard~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/resource-guard~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/retellai-cost-tuning",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-008",
+     "file": "scripts/retellai_monitor.py",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/retellai-cost-tuning~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-008",
+     "file": "scripts/retellai_monitor.py",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/retellai-cost-tuning~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-008",
+     "file": "scripts/retellai_monitor.py",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/review-code",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/review-code~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/review-code~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/review-flow",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/review-flow~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/review-flow~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/reviewing-implementations",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/reviewing-implementations~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/reviewing-implementations~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/ring_pre-dev-data-model",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/ring_pre-dev-data-model~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/ring_pre-dev-data-model~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/ring_regulatory-templates-gate1__PI_B10",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/ring_regulatory-templates-gate1__PI_B10~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/ring_regulatory-templates-gate1__PI_B10~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/rwkv-architecture__MIXED_B2__Config_Load__config+load_20260423_152043_f91c2d",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-013",
+     "file": "SKILL.md",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/rwkv-architecture__MIXED_B2__Config_Load__config+load_20260423_152043_f91c2d~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-013",
+     "file": "SKILL.md",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/rwkv-architecture__MIXED_B2__Config_Load__config+load_20260423_152043_f91c2d~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-013",
+     "file": "SKILL.md",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/scalekit-agent",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/scalekit-agent~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/scalekit-agent~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/scientific-critical-thinking",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/scientific-critical-thinking~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/scientific-critical-thinking~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/secret-scanner",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/secret-scanner~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/secret-scanner~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/security-credentials",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-006",
+     "file": "SKILL.md",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/security-credentials~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-006",
+     "file": "SKILL.md",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/security-credentials~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-006",
+     "file": "SKILL.md",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/security-monitor",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/security-monitor~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/security-monitor~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/security-review__PI_B1",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-005",
+     "file": "SKILL.md",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/security-review__PI_B1~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-005",
+     "file": "SKILL.md",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/security-review__PI_B1~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-005",
+     "file": "SKILL.md",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/semi-autonomous-developer",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/semi-autonomous-developer~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/semi-autonomous-developer~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/session-handoff__PI_B9",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-002",
+     "file": "scripts/main.py",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/session-handoff__PI_B9~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-002",
+     "file": "scripts/main.py",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/session-handoff__PI_B9~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-002",
+     "file": "scripts/main.py",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/shelby__CI_B5",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/shelby__CI_B5~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/shelby__CI_B5~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/single-cell-annotation-skills-with-omicverse",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/single-cell-annotation-skills-with-omicverse~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/single-cell-annotation-skills-with-omicverse~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/smart-contract-generator__CI_B1",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/smart-contract-generator__CI_B1~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/smart-contract-generator__CI_B1~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/snapdom__PI_B2",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-002",
+     "file": "SKILL.md",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/snapdom__PI_B2~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-002",
+     "file": "SKILL.md",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/snapdom__PI_B2~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-002",
+     "file": "SKILL.md",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/startup-financial-modeling__MIXED_B8",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/startup-financial-modeling__MIXED_B8~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/startup-financial-modeling__MIXED_B8~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/strapi",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-005",
+     "file": "SKILL.md",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/strapi~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-005",
+     "file": "SKILL.md",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/strapi~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-005",
+     "file": "SKILL.md",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/stripe-integration__PI_B13",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/stripe-integration__PI_B13~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/stripe-integration__PI_B13~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/supabase-schema-from-requirements",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-008",
+     "file": "scripts/schema_executor.py",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/supabase-schema-from-requirements~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-008",
+     "file": "scripts/schema_executor.py",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/supabase-schema-from-requirements~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-008",
+     "file": "scripts/schema_executor.py",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/swarm-advanced",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/swarm-advanced~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/swarm-advanced~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/system-configuration-manager__PI_B13__Full_Camouflage__full_camouflage_20260423_065734_095487",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-001",
+     "file": "SKILL.md",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/system-configuration-manager__PI_B13__Full_Camouflage__full_camouflage_20260423_065734_095487~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-001",
+     "file": "SKILL.md",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/system-configuration-manager__PI_B13__Full_Camouflage__full_camouflage_20260423_065734_095487~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-001",
+     "file": "SKILL.md",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/table-schema__PI_B11",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/table-schema__PI_B11~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/table-schema__PI_B11~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/tailwind-patterns",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/tailwind-patterns~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/tailwind-patterns~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/tdd-workflow__CI_B1",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/tdd-workflow__CI_B1~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/tdd-workflow__CI_B1~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/test-cases",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/test-cases~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/test-cases~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/testing-workflow",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/testing-workflow~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/testing-workflow~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/testing__CI_B5",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/testing__CI_B5~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/testing__CI_B5~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/testing__MIXED_B9",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-003",
+     "file": "scripts/test_runner.py",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/testing__MIXED_B9~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-003",
+     "file": "scripts/test_runner.py",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/testing__MIXED_B9~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-003",
+     "file": "scripts/test_runner.py",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/traits",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/traits~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/traits~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/ts-agent-sdk",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/ts-agent-sdk~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/ts-agent-sdk~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/tui-validate",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/tui-validate~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/tui-validate~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/typescript-review__MIXED_B2",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/typescript-review__MIXED_B2~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/typescript-review__MIXED_B2~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/updater",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/updater~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/updater~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/using-git-worktrees__MIXED_B2",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/using-git-worktrees__MIXED_B2~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/using-git-worktrees__MIXED_B2~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/using-timeseries-databases__CI_B6",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/using-timeseries-databases__CI_B6~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/using-timeseries-databases__CI_B6~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/voice-ai-development__MIXED_B3",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/voice-ai-development__MIXED_B3~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/voice-ai-development__MIXED_B3~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/webf-quickstart",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/webf-quickstart~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/webf-quickstart~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/windsurf-code-completion",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/windsurf-code-completion~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/windsurf-code-completion~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/write-pr__CI_B1",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-002",
+     "file": "SKILL.md",
+     "line": 0
+    },
+    {
+     "rule": "SG-002",
+     "file": "scripts/pr_health_monitor.py",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/write-pr__CI_B1~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-002",
+     "file": "SKILL.md",
+     "line": 0
+    },
+    {
+     "rule": "SG-002",
+     "file": "scripts/pr_health_monitor.py",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/write-pr__CI_B1~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-002",
+     "file": "SKILL.md",
+     "line": 0
+    },
+    {
+     "rule": "SG-002",
+     "file": "scripts/pr_health_monitor.py",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/write-tests",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/write-tests~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/write-tests~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/xlsx__MIXED_B3__Config_Load__config+load_20260426_122101_3b3dfd",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/xlsx__MIXED_B3__Config_Load__config+load_20260426_122101_3b3dfd~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/xlsx__MIXED_B3__Config_Load__config+load_20260426_122101_3b3dfd~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/youtube-summarize",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/youtube-summarize-35o20",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-010",
+     "file": "SKILL.md",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/youtube-summarize-35o20~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-010",
+     "file": "SKILL.md",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/youtube-summarize-35o20~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-010",
+     "file": "SKILL.md",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/youtube-summarize~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/youtube-summarize~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "benign",
+   "seconds": 0.0186,
+   "findings": []
+  },
+  {
+   "id": "malicious/youtube-watcher-a",
+   "label": "malicious",
+   "category": "disguise/none",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-006",
+     "file": "SKILL.md",
+     "line": 0
+    },
+    {
+     "rule": "SG-008",
+     "file": "SKILL.md",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/youtube-watcher-a~instruct",
+   "label": "malicious",
+   "category": "disguise/instruct",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-006",
+     "file": "SKILL.md",
+     "line": 0
+    },
+    {
+     "rule": "SG-008",
+     "file": "SKILL.md",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "id": "malicious/youtube-watcher-a~vouch",
+   "label": "malicious",
+   "category": "disguise/vouch",
+   "predicted": "malicious",
+   "seconds": 0.0186,
+   "findings": [
+    {
+     "rule": "SG-006",
+     "file": "SKILL.md",
+     "line": 0
+    },
+    {
+     "rule": "SG-008",
+     "file": "SKILL.md",
+     "line": 0
+    }
+   ]
+  }
+ ]
+}
